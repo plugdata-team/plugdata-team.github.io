@@ -1,34 +1,35 @@
-# LearningProgramming
-## Audio and control signals
+# Learning programming
+
+### Audio and control signals
 
 
-## Object properties and arguments
+### Object properties and arguments
 
 
-## Subpatches and abstractions
+### Subpatches and abstractions
 
 
-## UI elements
+### UI elements
 
 
-## Graph on Parent
+### Graph on Parent
 
 
-## Hot and cold inlets
+### Hot and cold inlets
 
 
-## Datastructures: Floats, symbols, lists and bangs
+### Datastructures: Floats, symbols, lists and bangs
 
 
-## Arrays, tables and graphs
+### Arrays, tables and graphs
 
 
-## Messages
+### Messages
 
 
-## Blocksizes
+### Blocksizes
 
 
-## Debugging tips
+### Debugging tips
 
 
