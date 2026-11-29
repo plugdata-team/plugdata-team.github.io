@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-22T05:17:40.472Z",
-  "count": 1754,
-  "bytes": 1785562,
+  "generatedAt": "2026-11-29T05:48:08.126Z",
+  "count": 1769,
+  "bytes": 1817710,
   "origins": {
-    "ELSE": 659,
+    "ELSE": 668,
     "Gem": 538,
     "cyclone": 223,
     "heavylib": 29,
     "pdlua": 2,
     "plugdata": 3,
-    "vanilla": 300
+    "vanilla": 306
   }
 }
