@@ -455,27 +455,25 @@
 
   const NIGHTLY_BASE = 'https://downloads.plugdata.org/';
   // [label, filename, button-text, fetch-metadata?]
-  const nightlyDownloads = [
-    ['macOS Universal',              'plugdata-macOS-Universal.pkg',                 'Download', true],
-    ['macOS Legacy',                 'plugdata-macOS-Legacy.pkg',                    'Download', true],
-    ['Windows (x64)',                'plugdata-Win64.msi',                           'Download', true],
-    ['Windows (x86)',                'plugdata-Win32.msi',                           'Download', true],
-    ['Arch (x64)',                   'plugdata-Arch-x64.tar.xz',                     'Download', true],
-    ['Debian (x64)',                 'plugdata-Debian-x64.tar.xz',                   'Download', true],
-    ['Fedora 43 (x64)',              'plugdata-Fedora-43-x64.tar.xz',                'Download', true],
-    ['Fedora 44 (x64)',              'plugdata-Fedora-44-x64.tar.xz',                'Download', true],
-    ['Ubuntu 24.04 (x64)',           'plugdata-Ubuntu-24.04-x64.tar.xz',             'Download', true],
-    ['Ubuntu 26.04 (x64)',           'plugdata-Ubuntu-26.04-x64.tar.xz',             'Download', true],
-    ['OpenSUSE Tumbleweed (x64)',    'plugdata-OpenSUSE-Tumbleweed-x64.tar.xz',      'Download', true],
-    ['Arch (aarch64)',               'plugdata-Arch-aarch64.tar.xz',                 'Download', true],
-    ['Debian (aarch64)',             'plugdata-Debian-aarch64.tar.xz',               'Download', true],
-    ['Fedora 43 (aarch64)',          'plugdata-Fedora-43-aarch64.tar.xz',            'Download', true],
-    ['Fedora 44 (aarch64)',          'plugdata-Fedora-44-aarch64.tar.xz',            'Download', true],
-    ['Ubuntu 24.04 (aarch64)',       'plugdata-Ubuntu-24.04-aarch64.tar.xz',         'Download', true],
-    ['Ubuntu 26.04 (aarch64)',       'plugdata-Ubuntu-26.04-aarch64.tar.xz',         'Download', true],
-    ['OpenSUSE Tumbleweed (aarch64)', 'plugdata-OpenSUSE-Tumbleweed-aarch64.tar.xz', 'Download', true],
-    ['Arch Linux AUR Repository',    'https://aur.archlinux.org/packages/plugdata-git', 'View', false]
+  const desktopDownloads = [
+    ['macOS Universal', 'plugdata-macOS-Universal.pkg', 'Download', true],
+    ['macOS Legacy',    'plugdata-macOS-Legacy.pkg',    'Download', true],
+    ['Windows (x64)',   'plugdata-Win64.msi',           'Download', true],
+    ['Windows (x86)',   'plugdata-Win32.msi',           'Download', true]
   ];
+  const aurDownload = ['Arch Linux AUR Repository', 'https://aur.archlinux.org/packages/plugdata-git', 'View', false];
+
+  // Build names as listed in nightly.json, which CI generates from its Linux build matrix
+  const linuxFallback = [
+    'Arch-x64', 'Debian-x64', 'Fedora-44-x64', 'Fedora-45-x64', 'Ubuntu-24.04-x64', 'Ubuntu-26.04-x64', 'OpenSUSE-Tumbleweed-x64',
+    'Arch-aarch64', 'Debian-aarch64', 'Fedora-44-aarch64', 'Fedora-45-aarch64', 'Ubuntu-24.04-aarch64', 'Ubuntu-26.04-aarch64', 'OpenSUSE-Tumbleweed-aarch64'
+  ];
+
+  const linuxDownload = name => {
+    const parts = name.split('-');
+    const arch = parts.pop();
+    return [`${parts.join(' ')} (${arch})`, `plugdata-${name}.tar.xz`, 'Download', true];
+  };
 
   let populated  = false;
   let latestHash = '';
@@ -557,7 +555,9 @@
     if (populated) return;
     populated = true;
     tbody.innerHTML = '';
-    await Promise.all(nightlyDownloads.map(buildRow));
+    const linux = await fetch(NIGHTLY_BASE + 'nightly.json').then(r => r.json()).catch(() => linuxFallback);
+    const downloads = [...desktopDownloads, ...linux.map(linuxDownload), aurDownload];
+    await Promise.all(downloads.map(buildRow));
     fetchLatestHash();
   }
 
