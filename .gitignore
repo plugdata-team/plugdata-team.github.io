@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.ropeproject/
+__pycache__/
+_book/
+
+# Local working copies and notes
+/docs-backup/
+/docs-old/
+/docs-review.md
+/plugdata-discovery/
+/screenshots/

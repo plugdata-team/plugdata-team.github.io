@@ -1,0 +1,9 @@
+#N canvas 0 0 340 235 12;
+#X text 20 15 Tiny Synth;
+#X obj 30 50 knob 60 0 1 0 0.5 empty empty #dfdfdf #7c7c7c #000000 1 0 0 0 1 320 0 0 0.5 empty empty 0 8 0 0 0 1 0 0 0 0;
+#X obj 130 50 knob 60 0 1 0 0.5 empty empty #dfdfdf #7c7c7c #000000 1 0 0 0 1 320 0 0 0.5 empty empty 0 8 0 0 0 1 0 0 0 0;
+#X obj 230 50 knob 60 0 1 0 0.5 empty empty #dfdfdf #7c7c7c #000000 1 0 0 0 1 320 0 0 0.5 empty empty 0 8 0 0 0 1 0 0 0 0;
+#X text 37 118 cutoff;
+#X text 124 118 resonance;
+#X text 243 118 volume;
+#X obj 20 145 keyboard 14 70 3 3 0 0 empty empty;

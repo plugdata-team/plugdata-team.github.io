@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap");
+
+/* Callouts: a blockquote that starts with "##### Title" is an info box, "###### Title" a warning. */
+.markdown-section blockquote:has(> h5:first-child),
+.markdown-section blockquote:has(> h6:first-child) {
+    border: 1px solid #d6dde6;
+    border-left: 4px solid #4a8fd6;
+    background: #f5f8fc;
+    border-radius: 6px;
+    color: inherit;
+    padding: 12px 16px;
+}
+.markdown-section blockquote:has(> h6:first-child) {
+    border-color: #ecd3a8;
+    border-left-color: #e08a1e;
+    background: #fdf5e8;
+}
+.markdown-section blockquote > h5:first-child,
+.markdown-section blockquote > h6:first-child {
+    margin-top: 0;
+    font-size: 1em;
+    color: #2c5d91;
+}
+.markdown-section blockquote > h6:first-child {
+    color: #a85a00;
+}
+
+.ui-icon {
+    height: 1.15em;
+    width: 1.15em;
+    vertical-align: -0.2em;
+}
+
+a.obj-ref, a.obj-ref:hover {
+    text-decoration: none;
+}
+a.obj-ref code {
+    color: #2c5d91;
+}
+a.obj-ref:hover code {
+    text-decoration: underline;
+}
+
+.markdown-section code-box {
+    margin: 16px 0;
+}
+
+#cmd-gen {
+    border: 1px solid hsl(220 14% 90%);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px hsl(220 18% 14% / 0.04), 0 8px 24px -12px hsl(220 18% 14% / 0.08);
+    padding: 24px;
+    margin: 20px 0 32px;
+    font: 14px/1.5 "Inter", system-ui, -apple-system, sans-serif;
+    color: hsl(220 18% 14%);
+}
+#cmd-gen fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 20px;
+    min-width: 0;
+}
+#cmd-gen legend {
+    border: 0;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: hsl(220 10% 44%);
+}
+.cmd-gen-segments label,
+.cmd-gen-generators {
+    display: inline-block;
+}
+.cmd-gen-segments label {
+    position: relative;
+    margin: 0 8px 4px 0;
+    font-weight: 500;
+}
+.cmd-gen-segments input {
+    position: absolute;
+    opacity: 0;
+}
+.cmd-gen-segments span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid hsl(220 14% 90%);
+    border-radius: 8px;
+    background: hsl(0 0% 98%);
+    cursor: pointer;
+}
+.cmd-gen-segments span img {
+    width: 18px;
+    height: 18px;
+}
+.cmd-gen-segments span:hover {
+    background: hsl(220 14% 96%);
+}
+.cmd-gen-segments input:checked + span {
+    background: hsl(212 90% 96%);
+    border-color: hsl(212 90% 48% / 0.4);
+    color: hsl(212 90% 48%);
+}
+.cmd-gen-segments input:focus-visible + span {
+    outline: 2px solid hsl(212 90% 48%);
+    outline-offset: 2px;
+}
+.cmd-gen-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 8px 24px;
+}
+.cmd-gen-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.cmd-gen-option[hidden] {
+    display: none;
+}
+.cmd-gen-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+.cmd-gen-option input {
+    margin: 0;
+    accent-color: hsl(212 90% 48%);
+}
+.cmd-gen-option label:has(:disabled) {
+    opacity: 0.5;
+    cursor: default;
+}
+.cmd-gen-info {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid hsl(220 10% 70%);
+    border-radius: 50%;
+    background: none;
+    color: hsl(220 10% 44%);
+    font: 600 10px/14px "Inter", sans-serif;
+    cursor: help;
+}
+.cmd-gen-info:hover,
+.cmd-gen-info:focus-visible {
+    border-color: hsl(212 90% 48%);
+    color: hsl(212 90% 48%);
+}
+.cmd-gen-tip {
+    visibility: hidden;
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    bottom: calc(100% + 6px);
+    width: max-content;
+    max-width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: hsl(220 18% 14%);
+    color: #fff;
+    font-size: 12px;
+}
+.markdown-section .cmd-gen-tip code {
+    display: block;
+    margin-bottom: 4px;
+    padding: 0;
+    background: none;
+    color: hsl(212 90% 80%);
+    font: 11px "JetBrains Mono", ui-monospace, Menlo, monospace;
+    overflow-wrap: anywhere;
+}
+.cmd-gen-info:hover + .cmd-gen-tip,
+.cmd-gen-info:focus + .cmd-gen-tip {
+    visibility: visible;
+}
+.markdown-section .cmd-gen-note {
+    margin: 12px 0 0;
+    color: hsl(220 10% 44%);
+}
+
+img[src^="images/screenshots/"] {
+    zoom: .5; /* taken at 2x */
+}
