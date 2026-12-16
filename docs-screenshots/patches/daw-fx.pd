@@ -1,0 +1,6 @@
+#N canvas 0 0 450 300 12;
+#X obj 40 20 adc~;
+#X obj 40 80 free.rev~ 0.7 0.6 0.5 0.7;
+#X obj 40 140 else/out~;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;

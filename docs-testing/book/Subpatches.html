@@ -1,0 +1,913 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <title>Subpatches and abstractions · plugdata documentation</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="HonKit 5.1.1">
+        
+        
+        
+    
+    <link rel="stylesheet" href="gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="gitbook/gitbook-plugin-collapsible-chapters/collapsible-chapters.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+        <link rel="stylesheet" href="styles/website.css">
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="Arrays.html" />
+    
+    
+    <link rel="prev" href="MathAndTiming.html" />
+    
+
+    <script src="../../code-box.js"></script>
+</head>
+    <body>
+        
+<div class="book honkit-cloak">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    Introduction
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="UsingPatches.html">
+            
+                <a href="UsingPatches.html">
+            
+                    
+                    Using patches
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="GettingStarted.html">
+            
+                <a href="GettingStarted.html">
+            
+                    
+                    Getting started
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.3.1" data-path="GettingStarted.html">
+            
+                <a href="GettingStarted.html#installing-plugdata">
+            
+                    
+                    Installing plugdata
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.2" data-path="GettingStarted.html">
+            
+                <a href="GettingStarted.html#the-plugdata-folder">
+            
+                    
+                    The plugdata folder
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.3" data-path="BuildingFromSource.html">
+            
+                <a href="BuildingFromSource.html">
+            
+                    
+                    Building from source
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html">
+            
+                    
+                    Audio setup
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.3.4.1" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html#standalone">
+            
+                    
+                    Standalone
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4.2" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html#in-a-daw">
+            
+                    
+                    In a DAW
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4.3" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html#audio-and-midi-channels">
+            
+                    
+                    Audio and MIDI channels
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4.4" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html#what-a-daw-project-saves">
+            
+                    
+                    What a DAW project saves
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.5" data-path="BasicPrinciples.html">
+            
+                <a href="BasicPrinciples.html">
+            
+                    
+                    Basic principles
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="Interface.html">
+            
+                <a href="Interface.html">
+            
+                    
+                    The interface
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.4.1" data-path="EditingPatches.html">
+            
+                <a href="EditingPatches.html">
+            
+                    
+                    Editing patches
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.2" data-path="Sidebar.html">
+            
+                <a href="Sidebar.html">
+            
+                    
+                    Sidebar
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.3" data-path="Settings.html">
+            
+                <a href="Settings.html">
+            
+                    
+                    Settings
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.4" data-path="Shortcuts.html">
+            
+                <a href="Shortcuts.html">
+            
+                    
+                    Keyboard shortcuts
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="Tutorial.html">
+            
+                <a href="Tutorial.html">
+            
+                    
+                    Tutorial
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.5.1" data-path="FirstPatch.html">
+            
+                <a href="FirstPatch.html">
+            
+                    
+                    Creating your first patch
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.2" data-path="MathAndTiming.html">
+            
+                <a href="MathAndTiming.html">
+            
+                    
+                    Messages, math and timing
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.5.3" data-path="Subpatches.html">
+            
+                <a href="Subpatches.html">
+            
+                    
+                    Subpatches and abstractions
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.4" data-path="Arrays.html">
+            
+                <a href="Arrays.html">
+            
+                    
+                    Arrays and audio files
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.5" data-path="BuildingPlugins.html">
+            
+                <a href="BuildingPlugins.html">
+            
+                    
+                    Building plugins
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.6" data-path="Lua.html">
+            
+                <a href="Lua.html">
+            
+                    
+                    Writing objects in Lua
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.7" data-path="HowToContinue.html">
+            
+                <a href="HowToContinue.html">
+            
+                    
+                    Learning more
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="FAQ.html">
+            
+                <a href="FAQ.html">
+            
+                    
+                    FAQ
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html">
+            
+                    
+                    Troubleshooting
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.7.1" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#plugdata-is-missing-in-the-daw">
+            
+                    
+                    plugdata is missing in the DAW
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.2" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#sound-not-working">
+            
+                    
+                    Sound not working
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.3" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#no-audio-input-in-the-standalone-app">
+            
+                    
+                    No audio input in the standalone app
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.4" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#crackles-or-high-cpu-use">
+            
+                    
+                    Crackles or high CPU use
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.5" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#keyboard-input-in-daw-not-working">
+            
+                    
+                    Keyboard input in DAW not working
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.6" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#a-patch-wont-open-or-objects-cant-be-created">
+            
+                    
+                    A patch won't open
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.7" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#recovering-a-patch-after-a-crash">
+            
+                    
+                    Recovering a patch after a crash
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html">
+            
+                    
+                    Compiling patches
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.8.1" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#export-targets">
+            
+                    
+                    Export targets
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.2" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#installing-the-toolchain">
+            
+                    
+                    Installing the toolchain
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.3" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#the-heavy-toolbar">
+            
+                    
+                    The Heavy toolbar
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.4" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#the-compiler-window">
+            
+                    
+                    The compiler window
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.5" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#writing-patches-for-heavy">
+            
+                    
+                    Writing patches for Heavy
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9" data-path="Resources.html">
+            
+                <a href="Resources.html">
+            
+                    
+                    Resources
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10" data-path="Glossary.html">
+            
+                <a href="Glossary.html">
+            
+                    
+                    Glossary
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            Published with HonKit
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href="." >Subpatches and abstractions</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="subpatches-and-abstractions">Subpatches and abstractions</h1>
+<p>Patches grow quickly. The drum sequencer from the <a href="MathAndTiming.html">previous chapter</a> already has over twenty objects, and a full instrument easily has hundreds. This chapter shows how to split a patch into smaller parts, and how to reuse them.</p>
+<h2 id="subpatches">Subpatches</h2>
+<p>A subpatch is an object that contains a patch of its own. Create an object named <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fpd" target="_blank"><code>[pd]</code></a> followed by a name, like <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fpd" target="_blank"><code>[pd hihat]</code></a>, and a new, empty canvas opens in a tab. Whatever you put in there runs as part of your patch, and is saved in the same file. If you copy a subpatch, each copy can be changed separately.</p>
+<p>To connect the subpatch to the outside world, place <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Finlet" target="_blank"><code>[inlet]</code></a> and <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Foutlet" target="_blank"><code>[outlet]</code></a> objects inside it (<a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Finlet~" target="_blank"><code>[inlet~]</code></a> and <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Foutlet~" target="_blank"><code>[outlet~]</code></a> for signals). Each one adds an inlet or outlet to the <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fpd" target="_blank"><code>[pd hihat]</code></a> box, in the same left-to-right order as they are placed inside.</p>
+<p>Here&apos;s the hi-hat from the drum sequencer as a subpatch. Paste it, open it by clicking on it in run mode (or right-click it and choose <strong>Open</strong>), and have a look:</p>
+<code-box label="Pd patch">#N canvas 100 100 400 300 hihat 0;
+#X obj 30 20 inlet;
+#X obj 30 50 t b b;
+#X obj 100 90 random 50;
+#X obj 100 120 + 50;
+#X msg 30 160 42;
+#X obj 30 200 makenote 100 50;
+#X obj 30 240 noteout 10;
+#X connect 0 0 1 0;
+#X connect 1 0 4 0;
+#X connect 1 1 2 0;
+#X connect 2 0 3 0;
+#X connect 3 0 5 1;
+#X connect 4 0 5 0;
+#X connect 5 0 6 0;
+#X connect 5 1 6 1;
+#X restore 50 20 pd hihat;</code-box><p>In the drum sequencer, you could replace the hi-hat objects with it: delete them, and connect the output of <a class="obj-ref" href="https://plugdata.org/reference.html#ELSE%2Fcount" target="_blank"><code>[count]</code></a> to <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fpd" target="_blank"><code>[pd hihat]</code></a>.</p>
+<p>You don&apos;t have to create subpatches by hand. Select a group of objects and choose <strong>Encapsulate</strong> (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>): plugdata moves them into a new subpatch, and adds inlets and outlets for any connections to the rest of the patch.</p>
+<h2 id="abstractions">Abstractions</h2>
+<p>A subpatch exists only once, inside the patch it was made in. To reuse a piece of patch, save it as a file instead. Any patch saved in the same folder as your main patch can be used as an object: if you save a patch as <code>hihat.pd</code>, then <code>[hihat]</code> creates a copy of it. Such a patch-used-as-object is called an <strong>abstraction</strong>.</p>
+<p>Each copy has its own state, but they all share the same file: change it, and every copy changes. That makes abstractions the main way to build your own library of reusable parts.</p>
+<h3 id="arguments">Arguments</h3>
+<p>Abstractions become really useful with <strong>arguments</strong>. Inside an abstraction, <code>$1</code> stands for its first argument, <code>$2</code> for the second, and so on. Let&apos;s turn the hi-hat into a general drum player, where the argument is the drum sound:</p>
+<ol>
+<li>Create a new patch (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>N</kbd>), paste the patch below, and save it as <code>drum.pd</code> in the same folder as your drum sequencer.</li>
+<li>In the drum sequencer, create <code>[drum 42]</code> for a closed hi-hat, <code>[drum 46]</code> for an open hi-hat, <code>[drum 39]</code> for a clap. Connect <a class="obj-ref" href="https://plugdata.org/reference.html#ELSE%2Fcount" target="_blank"><code>[count]</code></a> to one to play it on every step, or an outlet of a <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fselect" target="_blank"><code>[sel]</code></a> to play it on specific steps.</li>
+</ol>
+<p><img src="images/screenshots/drum-abstraction.png" alt="The inside of drum.pd"></p>
+<code-box label="Pd patch">#X obj 30 20 inlet;
+#X obj 30 50 t b b;
+#X obj 100 90 random 50;
+#X obj 100 120 + 50;
+#X obj 30 160 f \$1;
+#X obj 30 200 makenote 100 50;
+#X obj 30 240 noteout 10;
+#X connect 0 0 1 0;
+#X connect 1 0 4 0;
+#X connect 1 1 2 0;
+#X connect 2 0 3 0;
+#X connect 3 0 5 1;
+#X connect 4 0 5 0;
+#X connect 5 0 6 0;
+#X connect 5 1 6 1;</code-box><p>In the object box <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Ffloat" target="_blank"><code>[f $1]</code></a>, <code>$1</code> is replaced by the abstraction&apos;s first argument when the abstraction is created, so in <code>[drum 46]</code> it becomes <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Ffloat" target="_blank"><code>[f 46]</code></a>, and every bang plays note 46.</p>
+<blockquote>
+<h5 id="1-in-message-boxes">$1 in message boxes</h5>
+<p>In a message box, <code>$1</code> means something else: it&apos;s replaced by the first value of the message that arrives at the message box, each time one arrives. That&apos;s why <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Ffloat" target="_blank"><code>[f $1]</code></a> is an object box: a message box would replace <code>$1</code> with the incoming value, and a bang from <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Ftrigger" target="_blank"><code>[t b b]</code></a> has none.</p>
+<h5 id="abstractions-in-other-folders">Abstractions in other folders</h5>
+<p>plugdata looks for abstractions next to the patch that uses them, and in the folders listed under <strong>Settings &gt; Paths</strong>. To keep your abstractions in a subfolder, add <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fdeclare" target="_blank"><code>[declare -path foldername]</code></a> to your main patch, or include the folder in the name, like <code>[foldername/drum]</code>.</p>
+</blockquote>
+<h2 id="sending-without-connections">Sending without connections</h2>
+<p>Sometimes a connection would have to cross the whole patch, or reach into a subpatch. <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fsend" target="_blank"><code>[send]</code></a> and <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Freceive" target="_blank"><code>[receive]</code></a> (<a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fsend" target="_blank"><code>[s]</code></a> and <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Freceive" target="_blank"><code>[r]</code></a> for short) pass messages without a connection: every message sent to <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fsend" target="_blank"><code>[s volume]</code></a> comes out of every <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Freceive" target="_blank"><code>[r volume]</code></a>, anywhere in any open patch. For signals, use <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fsend~" target="_blank"><code>[send~]</code></a> and <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Freceive~" target="_blank"><code>[receive~]</code></a>, or <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fthrow~" target="_blank"><code>[throw~]</code></a> and <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fcatch~" target="_blank"><code>[catch~]</code></a> to mix several signals into one.</p>
+<p>Many interface objects, like knobs and sliders, can also send and receive directly: set their <strong>Send symbol</strong> and <strong>Receive symbol</strong> in the Inspector.</p>
+<blockquote>
+<h5 id="local-names-with-0">Local names with $0</h5>
+<p>Send names are global: if two copies of an abstraction both use <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Freceive" target="_blank"><code>[r volume]</code></a>, they receive each other&apos;s messages. To keep names local to one copy, start them with <code>$0</code>. Inside a patch, <code>$0</code> is replaced by a number that&apos;s unique to each copy, so <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Freceive" target="_blank"><code>[r $0-volume]</code></a> in one copy never hears <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fsend" target="_blank"><code>[s $0-volume]</code></a> in another. The same goes for array names (see <a href="Arrays.html">Arrays and audio files</a>).</p>
+</blockquote>
+<h2 id="graph-on-parent">Graph-on-parent</h2>
+<p>A subpatch or abstraction normally shows up as a plain box with its name. With <strong>graph-on-parent</strong>, it shows a part of its contents instead, so you can build interface objects with your own controls: a drum pad with a volume knob, or a synth voice with its own panel.</p>
+<ol>
+<li>Open the subpatch or abstraction, right-click an empty spot of its canvas and choose <strong>Properties</strong>.</li>
+<li>In the Inspector, set <strong>Is graph</strong> to <strong>Yes</strong>. A rectangle appears on the canvas: the <strong>graph area</strong>.</li>
+<li><p>Move the knobs, sliders and other interface objects you want to show into the rectangle. To change its size, drag one of its corners; to move it, hold <kbd>Shift</kbd> and drag a corner. You can also set <strong>Graph size</strong> and <strong>Graph position</strong> in the Inspector.</p>
+<p><img src="images/screenshots/graph-on-parent-inside.png" alt="The graph area inside a subpatch"></p>
+</li>
+<li>On the parent patch, the box now shows the interface objects inside the graph area. The rest of the subpatch, with all its connections, stays hidden. The box also shows the subpatch&apos;s name and arguments in its top-left corner, on top of your controls. To leave them out, set <strong>Hide name and arguments</strong> to <strong>Yes</strong>.</li>
+</ol>
+<p>Graph-on-parent is also a way to design the interface of a patch you want to use as a plugin: plugin mode then shows just the graph area (see <a href="BuildingPlugins.html#choosing-what-plugin-mode-shows">Building plugins</a>).</p>
+<p><img src="images/screenshots/graph-on-parent.png" alt="The same subpatch seen from its parent patch"></p>
+<p>Next: <a href="Arrays.html">Arrays and audio files</a>.</p>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="MathAndTiming.html" class="navigation navigation-prev " aria-label="Previous page: Messages, math and timing">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="Arrays.html" class="navigation navigation-next " aria-label="Next page: Arrays and audio files">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"Subpatches and abstractions","level":"1.5.3","depth":2,"next":{"title":"Arrays and audio files","level":"1.5.4","depth":2,"path":"Arrays.md","ref":"Arrays.md","articles":[]},"previous":{"title":"Messages, math and timing","level":"1.5.2","depth":2,"path":"MathAndTiming.md","ref":"MathAndTiming.md","articles":[]},"dir":"ltr"},"config":{"plugins":["collapsible-chapters"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"collapsible-chapters":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"plugdata documentation","gitbook":"*"},"file":{"path":"Subpatches.md","mtime":"2026-12-16T18:17:35.109Z","type":"markdown"},"gitbook":{"version":"5.1.1","time":"2026-12-16T18:19:03.540Z"},"basePath":".","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <noscript>
+        <style>
+            .honkit-cloak {
+                display: block !important;
+            }
+        </style>
+    </noscript>
+    <script>
+        // Restore sidebar state as critical path for prevent layout shift
+        function __init__getSidebarState(defaultValue){
+            var baseKey = "";
+            var key = baseKey + ":sidebar";
+            try {
+                var value = localStorage[key];
+                if (value === undefined) {
+                    return defaultValue;
+                }
+                var parsed = JSON.parse(value);
+                return parsed == null ? defaultValue : parsed;
+            } catch (e) {
+                return defaultValue;
+            }
+        }
+        function __init__restoreLastSidebarState() {
+            var isMobile = window.matchMedia("(max-width: 600px)").matches;
+            if (isMobile) {
+                // Init last state if not mobile
+                return;
+            }
+            var sidebarState = __init__getSidebarState(true);
+            var book = document.querySelector(".book");
+            // Show sidebar if it enabled
+            if (sidebarState && book) {
+                book.classList.add("without-animation", "with-summary");
+            }
+        }
+
+        try {
+            __init__restoreLastSidebarState();
+        } finally {
+            var book = document.querySelector(".book");
+            book.classList.remove("honkit-cloak");
+        }
+    </script>
+    <script src="gitbook/gitbook.js"></script>
+    <script src="gitbook/theme.js"></script>
+    
+        
+        <script src="gitbook/gitbook-plugin-collapsible-chapters/collapsible-chapters.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

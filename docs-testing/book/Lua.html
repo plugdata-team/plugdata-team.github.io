@@ -1,0 +1,913 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <title>Writing objects in Lua · plugdata documentation</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="HonKit 5.1.1">
+        
+        
+        
+    
+    <link rel="stylesheet" href="gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="gitbook/gitbook-plugin-collapsible-chapters/collapsible-chapters.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+        <link rel="stylesheet" href="styles/website.css">
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="HowToContinue.html" />
+    
+    
+    <link rel="prev" href="BuildingPlugins.html" />
+    
+
+    <script src="../../code-box.js"></script>
+</head>
+    <body>
+        
+<div class="book honkit-cloak">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    Introduction
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="UsingPatches.html">
+            
+                <a href="UsingPatches.html">
+            
+                    
+                    Using patches
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="GettingStarted.html">
+            
+                <a href="GettingStarted.html">
+            
+                    
+                    Getting started
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.3.1" data-path="GettingStarted.html">
+            
+                <a href="GettingStarted.html#installing-plugdata">
+            
+                    
+                    Installing plugdata
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.2" data-path="GettingStarted.html">
+            
+                <a href="GettingStarted.html#the-plugdata-folder">
+            
+                    
+                    The plugdata folder
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.3" data-path="BuildingFromSource.html">
+            
+                <a href="BuildingFromSource.html">
+            
+                    
+                    Building from source
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html">
+            
+                    
+                    Audio setup
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.3.4.1" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html#standalone">
+            
+                    
+                    Standalone
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4.2" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html#in-a-daw">
+            
+                    
+                    In a DAW
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4.3" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html#audio-and-midi-channels">
+            
+                    
+                    Audio and MIDI channels
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4.4" data-path="AudioSetup.html">
+            
+                <a href="AudioSetup.html#what-a-daw-project-saves">
+            
+                    
+                    What a DAW project saves
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.5" data-path="BasicPrinciples.html">
+            
+                <a href="BasicPrinciples.html">
+            
+                    
+                    Basic principles
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="Interface.html">
+            
+                <a href="Interface.html">
+            
+                    
+                    The interface
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.4.1" data-path="EditingPatches.html">
+            
+                <a href="EditingPatches.html">
+            
+                    
+                    Editing patches
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.2" data-path="Sidebar.html">
+            
+                <a href="Sidebar.html">
+            
+                    
+                    Sidebar
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.3" data-path="Settings.html">
+            
+                <a href="Settings.html">
+            
+                    
+                    Settings
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.4" data-path="Shortcuts.html">
+            
+                <a href="Shortcuts.html">
+            
+                    
+                    Keyboard shortcuts
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="Tutorial.html">
+            
+                <a href="Tutorial.html">
+            
+                    
+                    Tutorial
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.5.1" data-path="FirstPatch.html">
+            
+                <a href="FirstPatch.html">
+            
+                    
+                    Creating your first patch
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.2" data-path="MathAndTiming.html">
+            
+                <a href="MathAndTiming.html">
+            
+                    
+                    Messages, math and timing
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.3" data-path="Subpatches.html">
+            
+                <a href="Subpatches.html">
+            
+                    
+                    Subpatches and abstractions
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.4" data-path="Arrays.html">
+            
+                <a href="Arrays.html">
+            
+                    
+                    Arrays and audio files
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.5" data-path="BuildingPlugins.html">
+            
+                <a href="BuildingPlugins.html">
+            
+                    
+                    Building plugins
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.5.6" data-path="Lua.html">
+            
+                <a href="Lua.html">
+            
+                    
+                    Writing objects in Lua
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.7" data-path="HowToContinue.html">
+            
+                <a href="HowToContinue.html">
+            
+                    
+                    Learning more
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="FAQ.html">
+            
+                <a href="FAQ.html">
+            
+                    
+                    FAQ
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html">
+            
+                    
+                    Troubleshooting
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.7.1" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#plugdata-is-missing-in-the-daw">
+            
+                    
+                    plugdata is missing in the DAW
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.2" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#sound-not-working">
+            
+                    
+                    Sound not working
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.3" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#no-audio-input-in-the-standalone-app">
+            
+                    
+                    No audio input in the standalone app
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.4" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#crackles-or-high-cpu-use">
+            
+                    
+                    Crackles or high CPU use
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.5" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#keyboard-input-in-daw-not-working">
+            
+                    
+                    Keyboard input in DAW not working
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.6" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#a-patch-wont-open-or-objects-cant-be-created">
+            
+                    
+                    A patch won't open
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.7" data-path="Troubleshooting.html">
+            
+                <a href="Troubleshooting.html#recovering-a-patch-after-a-crash">
+            
+                    
+                    Recovering a patch after a crash
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html">
+            
+                    
+                    Compiling patches
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.8.1" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#export-targets">
+            
+                    
+                    Export targets
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.2" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#installing-the-toolchain">
+            
+                    
+                    Installing the toolchain
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.3" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#the-heavy-toolbar">
+            
+                    
+                    The Heavy toolbar
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.4" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#the-compiler-window">
+            
+                    
+                    The compiler window
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.5" data-path="CompilingPatches.html">
+            
+                <a href="CompilingPatches.html#writing-patches-for-heavy">
+            
+                    
+                    Writing patches for Heavy
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9" data-path="Resources.html">
+            
+                <a href="Resources.html">
+            
+                    
+                    Resources
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10" data-path="Glossary.html">
+            
+                <a href="Glossary.html">
+            
+                    
+                    Glossary
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            Published with HonKit
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href="." >Writing objects in Lua</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="writing-objects-in-lua">Writing objects in Lua</h1>
+<p>plugdata includes <a href="https://github.com/agraef/pd-lua" target="_blank">pd-lua</a>, which lets you write your own objects in the Lua programming language. A Lua object is a text file with the extension <code>.pd_lua</code>. You use it in a patch like any other object, and it works in the standalone app and in the plugin. Lua objects can&apos;t be <a href="CompilingPatches.html">compiled</a> with Heavy.</p>
+<h2 id="a-first-object">A first object</h2>
+<p>This object counts: each bang adds 1 to the count and sends the new count out of its outlet. The message <code>reset</code> sets the count back to 0.</p>
+<p>Create a text file called <code>tally.pd_lua</code>, with this code:</p>
+<code-box label="Code">local tally = pd.Class:new():register(&quot;tally&quot;)
+
+function tally:initialize(sel, atoms)
+   self.inlets = 1
+   self.outlets = 1
+   self.count = 0
+   return true
+end
+
+function tally:in_1_bang()
+   self.count = self.count + 1
+   self:outlet(1, &quot;float&quot;, {self.count})
+end
+
+function tally:in_1_reset()
+   self.count = 0
+end</code-box>
+<p>Here&apos;s what each part does:</p>
+<ul>
+<li>The first line registers the object under the name <code>tally</code>. This name must be the same as the file name, without <code>.pd_lua</code>.</li>
+<li><code>initialize</code> runs when the object is created. It sets the number of inlets and outlets, and the starting count. It must return <code>true</code>, or the object isn&apos;t created. <code>atoms</code> holds the object&apos;s creation arguments, if it has any.</li>
+<li><code>in_1_bang</code> runs when a bang arrives at inlet 1. Methods for other messages follow the same pattern: <code>in_1_float(f)</code> receives a number, <code>in_1_list(atoms)</code> a list, and <code>in_1_reset</code> any message that starts with <code>reset</code>.</li>
+<li><code>self:outlet(1, &quot;float&quot;, {self.count})</code> sends a number out of outlet 1. The values always go between curly brackets, since a message can have more than one.</li>
+</ul>
+<p>To print to the <a href="BasicPrinciples.html#the-console-and-print">console</a>, use <code>pd.post(&quot;some text&quot;)</code>. Errors in the script also show up in the console.</p>
+<h2 id="where-to-save-it">Where to save it</h2>
+<p>plugdata looks for <code>.pd_lua</code> files in the same places as <a href="Subpatches.html#abstractions">abstractions</a>:</p>
+<ul>
+<li>the folder of the patch that uses the object. Save the patch first, so it has a folder.</li>
+<li>the folders listed under <a href="Settings.html#paths">Settings &gt; Paths</a>. Add a folder there for Lua objects that you want to use in all your patches.</li>
+</ul>
+<p>In both places, a <code>.pd_lua</code> file can also be in a subfolder with the same name, like <code>tally/tally.pd_lua</code>.</p>
+<p>If you share a patch that uses your object, include the <code>.pd_lua</code> file and put it next to the patch.</p>
+<h2 id="using-it-in-a-patch">Using it in a patch</h2>
+<p>Type <code>tally</code> in an empty object box. plugdata suggests <code>.pd_lua</code> files from the patch&apos;s folder and your search paths while you type, just like other objects. In this patch, each click on the <a class="obj-ref" href="https://plugdata.org/reference.html#vanilla%2Fbng" target="_blank"><code>[bng]</code></a> button adds 1, and clicking the message <code>reset</code> sets the count back to 0:</p>
+<code-box label="Pd patch">#X obj 50 20 bng 25 250 50 0 empty empty empty 0 -8 0 12 #dfdfdf #000000 #000000;
+#X msg 110 20 reset;
+#X obj 50 70 tally;
+#X floatatom 50 110 5 0 0 0 - - - 0;
+#X connect 0 0 2 0;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;</code-box><p>To give your object a help patch, save a patch called <code>tally-help.pd</code> in the same folder as your patch and <code>tally.pd_lua</code>. Right-click the object and choose <strong>Help</strong> to open it.</p>
+<h2 id="editing-and-reloading">Editing and reloading</h2>
+<p>plugdata has a built-in editor for Lua objects. Right-click the object and choose <strong>Open lua editor</strong>. In <a href="BasicPrinciples.html#edit-mode-and-run-mode">run mode</a>, clicking a Lua object that doesn&apos;t draw <a href="#graphics">graphics</a> opens it too.</p>
+<p>Save your changes with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>S</kbd>, or with the save button in the editor. plugdata writes the file and reloads the script, so changes to methods like <code>in_1_bang</code> work right away.</p>
+<p><code>initialize</code> only runs when an object is created. After you change it, for example to add an inlet, right-click the object and choose <strong>Reload lua object</strong>: this reloads the script and creates the object again.</p>
+<p>The editor also has a button to open the file in your system&apos;s default text editor. If you edit the file there, use <strong>Reload lua object</strong> afterwards to load your changes.</p>
+<h2 id="graphics">Graphics</h2>
+<p>A Lua object can draw its own interface, and react to the mouse. Give it a <code>paint</code> method, and set its size in <code>initialize</code>:</p>
+<code-box label="Code">function tally:initialize(sel, atoms)
+   self.inlets = 1
+   self.outlets = 1
+   self.count = 0
+   self:set_size(60, 30)
+   return true
+end
+
+function tally:paint(g)
+   g:set_color(pd.bg_color())
+   g:fill_all()
+   g:set_color(pd.fg_color())
+   g:draw_text(tostring(self.count), 6, 8, 50, 12)
+end</code-box>
+<p>Call <code>self:repaint()</code> whenever the drawing should change, for example at the end of <code>in_1_bang</code> and <code>in_1_reset</code>. Then choose <strong>Reload lua object</strong> to turn the object into a graphical one. Methods like <code>mouse_down(x, y)</code> and <code>mouse_drag(x, y)</code> handle mouse input.</p>
+<h2 id="learning-more">Learning more</h2>
+<ul>
+<li>The <a href="https://agraef.github.io/pd-lua/tutorial/pd-lua-intro.html" target="_blank">pd-lua tutorial</a> covers creation arguments, receivers, clocks, arrays, signal processing and graphics, and ends with a reference of all functions.</li>
+<li>plugdata comes with the pd-lua help patches and examples. Find them in the <code>Documentation/13.pdlua</code> folder of the <img class="ui-icon" src="images/icons/documentation.svg" alt=""> <a href="Sidebar.html#documentation-browser">documentation browser</a>.</li>
+</ul>
+<p>Next: <a href="HowToContinue.html">Learning more</a>.</p>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="BuildingPlugins.html" class="navigation navigation-prev " aria-label="Previous page: Building plugins">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="HowToContinue.html" class="navigation navigation-next " aria-label="Next page: Learning more">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"Writing objects in Lua","level":"1.5.6","depth":2,"next":{"title":"Learning more","level":"1.5.7","depth":2,"path":"HowToContinue.md","ref":"HowToContinue.md","articles":[]},"previous":{"title":"Building plugins","level":"1.5.5","depth":2,"path":"BuildingPlugins.md","ref":"BuildingPlugins.md","articles":[]},"dir":"ltr"},"config":{"plugins":["collapsible-chapters"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"collapsible-chapters":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"plugdata documentation","gitbook":"*"},"file":{"path":"Lua.md","mtime":"2026-12-16T18:17:12.831Z","type":"markdown"},"gitbook":{"version":"5.1.1","time":"2026-12-16T18:19:03.540Z"},"basePath":".","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <noscript>
+        <style>
+            .honkit-cloak {
+                display: block !important;
+            }
+        </style>
+    </noscript>
+    <script>
+        // Restore sidebar state as critical path for prevent layout shift
+        function __init__getSidebarState(defaultValue){
+            var baseKey = "";
+            var key = baseKey + ":sidebar";
+            try {
+                var value = localStorage[key];
+                if (value === undefined) {
+                    return defaultValue;
+                }
+                var parsed = JSON.parse(value);
+                return parsed == null ? defaultValue : parsed;
+            } catch (e) {
+                return defaultValue;
+            }
+        }
+        function __init__restoreLastSidebarState() {
+            var isMobile = window.matchMedia("(max-width: 600px)").matches;
+            if (isMobile) {
+                // Init last state if not mobile
+                return;
+            }
+            var sidebarState = __init__getSidebarState(true);
+            var book = document.querySelector(".book");
+            // Show sidebar if it enabled
+            if (sidebarState && book) {
+                book.classList.add("without-animation", "with-summary");
+            }
+        }
+
+        try {
+            __init__restoreLastSidebarState();
+        } finally {
+            var book = document.querySelector(".book");
+            book.classList.remove("honkit-cloak");
+        }
+    </script>
+    <script src="gitbook/gitbook.js"></script>
+    <script src="gitbook/theme.js"></script>
+    
+        
+        <script src="gitbook/gitbook-plugin-collapsible-chapters/collapsible-chapters.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

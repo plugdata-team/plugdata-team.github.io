@@ -1,0 +1,53 @@
+name: Update documentation screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Screenshot names to update, separated by spaces (empty for all)
+        required: false
+      plugdata:
+        description: plugdata release tag (empty for the default in screenshot.py)
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-screenshots
+  cancel-in-progress: false
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Take screenshots
+        env:
+          ONLY: ${{ inputs.only }}
+          PLUGDATA: ${{ inputs.plugdata }}
+        run: |
+          args=()
+          for name in $ONLY; do args+=(--only "$name"); done
+          if [ -n "$PLUGDATA" ]; then args+=(--plugdata "$PLUGDATA"); fi
+          python3 docs-screenshots/screenshot.py docs-screenshots/screenshots.json "${args[@]}"
+          mkdir -p docs-testing/book/images/screenshots
+          cp docs-testing/images/screenshots/*.png docs-testing/book/images/screenshots/
+
+      - name: Commit and deploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs-testing/images/screenshots docs-testing/book/images/screenshots
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'Update documentation screenshots'
+            git push
+            # Pushes made with GITHUB_TOKEN don't trigger other workflows
+            gh workflow run static.yml --ref "$GITHUB_REF_NAME"
+          fi
