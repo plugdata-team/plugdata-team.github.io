@@ -145,7 +145,6 @@ function spawnPatchCarousel() {
       a.innerHTML = `
         <div class="slide-inner">
           <div class="slide-text">
-            <p class="eyebrow">Featured</p>
             <h3>${esc(patch.Title)}</h3>
             ${patch.Author ? `<p class="author">By ${esc(patch.Author)}</p>` : ''}
             ${patch.Description ? `<p class="desc">${esc(patch.Description)}</p>` : ''}

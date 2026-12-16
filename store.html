@@ -214,7 +214,6 @@
     <div class="dot-grid-fade"></div>
     <div class="container">
       <div class="inner">
-        <p class="eyebrow">Store</p>
         <h1 class="text-balance">Patches for plugdata.</h1>
         <p class="sub">A growing library of instruments and effects, made by the community.</p>
       </div>
@@ -243,7 +242,6 @@
   <section class="section" style="padding-top: 3rem;">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow" style="margin-bottom: 0.75rem;">All patches</p>
         <h2>Browse the store.</h2>
       </div>
       <div class="store-grid" data-store-grid>
@@ -261,7 +259,6 @@
       <div class="dot-grid-fade"></div>
       <div class="container">
         <div class="inner">
-          <p class="eyebrow">Store</p>
           <h1 class="text-balance">Loading…</h1>
         </div>
       </div>
@@ -278,7 +275,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             Back to store
           </a>
-          <p class="eyebrow">Store</p>
           <h1 class="text-balance">Patch not found</h1>
           <p class="sub">We couldn't find that patch. It may have been removed, or the link might be incorrect.</p>
         </div>
@@ -296,7 +292,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             Back to store
           </a>
-          <p class="eyebrow">Store</p>
           <h1 class="text-balance" data-item-title></h1>
           <p class="sub" data-item-author></p>
         </div>
@@ -322,7 +317,6 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow" style="margin-bottom: 0.75rem;">More</p>
           <h2 data-related-heading>More patches</h2>
         </div>
         <div class="store-grid" data-related-grid></div>
@@ -337,7 +331,6 @@
     <div class="dot-grid-fade"></div>
     <div class="container">
       <div class="inner" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-        <p class="eyebrow" data-status-eyebrow>Store</p>
         <h1 class="text-balance" data-status-title>Starting download…</h1>
         <p class="sub" data-status-sub></p>
         <div class="status-actions">
@@ -691,11 +684,9 @@
   }
 
   // ---------- Download flow ----------
-  function setStatus(eyebrow, heading, sub, isError) {
-    const elEyebrow = document.querySelector('[data-status-eyebrow]');
+  function setStatus(heading, sub, isError) {
     const elTitle   = document.querySelector('[data-status-title]');
     const elSub     = document.querySelector('[data-status-sub]');
-    if (eyebrow) elEyebrow.textContent = eyebrow;
     if (heading) elTitle.textContent   = heading;
     if (sub != null) elSub.textContent = sub;
     if (isError) elTitle.setAttribute('data-status-error', '');
@@ -704,19 +695,19 @@
 
   function runDownloadFlow(r) {
     if (!r.title || !r.download || !r.type) {
-      setStatus('Store', 'Missing download info',
+      setStatus('Missing download info',
         'This link appears to be incomplete. Head back to the store and try again.', true);
       return;
     }
 
     if (r.type === 'zip') {
-      setStatus('Download', r.title + ' download started',
+      setStatus(r.title + ' download started',
         'Check your browser for the downloaded .zip file.');
       return;
     }
 
     // type === 'plugdata' — fetch the binary and save it with a .plugdata extension
-    setStatus('Download', 'Downloading ' + r.title + '…',
+    setStatus('Downloading ' + r.title + '…',
       'Please keep this tab open while we prepare your patch.');
 
     fetch(r.download)
@@ -733,12 +724,12 @@
         URL.revokeObjectURL(link.href);
         document.body.removeChild(link);
 
-        setStatus('Download', 'Download complete',
+        setStatus('Download complete',
           r.title + ' has been saved to your downloads folder.');
       })
       .catch(err => {
         console.error('Download failed:', err);
-        setStatus('Download', 'Download failed',
+        setStatus('Download failed',
           'Something went wrong while fetching the patch. Please try again or return to the store.', true);
       });
   }
