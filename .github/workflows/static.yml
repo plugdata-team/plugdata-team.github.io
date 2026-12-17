@@ -9,6 +9,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Its commit only starts the built-in Pages deploy, which lacks the docs preview
+  workflow_run:
+    workflows: [Build reference data]
+    types: [completed]
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -30,6 +35,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: docs-starlight
+          path: .preview
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build docs preview
+        run: |
+          npm ci --prefix .preview/docs
+          DOCS_BASE=/docs-testing npm run build --prefix .preview/docs
+          rm -rf docs-testing docs-testing.html
+          mv .preview/docs/dist docs-testing
+          rm -rf .preview
+      # Deploy after the built-in Pages deploy, so this one stays live
+      - name: Wait for the built-in Pages deploy
+        if: github.event_name != 'workflow_dispatch'
+        run: sleep 180
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
