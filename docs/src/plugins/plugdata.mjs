@@ -44,7 +44,7 @@ export default function plugdata({ base }) {
     }
 
     // Screenshots are taken at 2x
-    if (tagName === 'img' && properties.src?.includes('/screenshots/')) properties.className = ['retina'];
+    if (tagName === 'img' && properties.src?.includes('/images/plugdata/')) properties.className = ['retina'];
 
     if (node.children) {
       // ":icon-x:" can arrive split over several text nodes

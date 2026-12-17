@@ -75,3 +75,19 @@ const headings = [body && 'Description', 'Inlets', 'Outlets', ...tables.map(([ti
     </Fragment>
   ))}
 </StarlightPage>
+
+<script>
+  // Not history.back(), which would stop at the "On this page" anchors
+  const previous = window.navigation?.entries().slice(0, navigation.currentEntry!.index)
+    .findLast(({ url }) => new URL(url!).pathname !== location.pathname);
+  if (previous) {
+    const back = document.querySelector<HTMLAnchorElement>('.object .back')!;
+    back.textContent = '← Back';
+    back.href = previous.url!;
+    back.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      navigation.traverseTo(previous.key);
+    });
+  }
+</script>

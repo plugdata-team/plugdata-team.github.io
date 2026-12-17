@@ -110,6 +110,11 @@ a[rel='me'][href*='discord'] {
     background: #fff;
 }
 
+.sidebar-content details li,
+starlight-toc li {
+    margin-top: 0.25rem;
+}
+
 .sidebar-content a[aria-current='page'],
 .sidebar-content a[aria-current='page']:hover,
 .sidebar-content a[aria-current='page']:focus {

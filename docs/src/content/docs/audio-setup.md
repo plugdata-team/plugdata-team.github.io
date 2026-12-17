@@ -19,7 +19,7 @@ Open the audio settings with the :icon-chevron: arrow next to the :icon-power: p
 - **Sample rate**: 44100 or 48000 Hz are good defaults
 - **Buffer size**: smaller buffers give lower latency but use more CPU. 256 samples is a safe start; lower it if you play live and hear a delay, raise it if you hear clicks.
 
-To check that sound works, turn your volume down, click **Copy** below and paste the patch on an empty canvas with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>V</kbd>. Then turn on audio processing (DSP) with the :icon-power: power button. You should hear a steady tone. [Creating your first patch](first-patch.md#a-sine-wave) explains how this patch works.
+To check that sound works, turn your volume down, click **Copy** below and paste the patch on an empty canvas with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>V</kbd>. Audio processing (DSP) is on by default; if the :icon-power: power button is off, turn it on. You should hear a steady tone. [Creating your first patch](first-patch.md#a-sine-wave) explains how this patch works.
 
 ![The sine wave patch](../../../images/plugdata/sine-wave.webp)
 

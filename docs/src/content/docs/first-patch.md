@@ -7,7 +7,7 @@ If you haven't yet, read [Basic principles](basic-principles.md) first. It expla
 Each step shows the patch as text with a **Copy** button. You can build the patch by hand, which is the best way to learn, or click **Copy** and paste it on an empty canvas with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>V</kbd>.
 
 :::note[Mind your ears]
-Turn your speakers or headphones down before turning DSP on, and keep the volume low until you know how loud a patch is. A mistake in a patch can easily produce a sound that's much louder than you expect.
+DSP is on by default, so anything you build makes sound right away. Turn your speakers down before you start, and keep the volume low until you know how loud a patch is: a mistake in a patch can easily produce a sound that's much louder than you expect. For the same reason, use speakers rather than headphones when you try something for the first time.
 
 plugdata has a **limiter** that protects you from the worst of it: it keeps the output from going above a set level, no matter what the patch does. It's on by default; the **Limit** button next to the :icon-power: power button shows whether it's active. Click the :icon-chevron: arrow next to the power button to set its level. Leave it on while you experiment.
 
