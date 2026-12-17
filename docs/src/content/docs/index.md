@@ -8,7 +8,7 @@ Welcome to the **plugdata** documentation.
 
 To play instruments and effects that others made, you don't need to learn patching: see [Using patches](using-patches.md).
 
-![The plugdata window, with a synth patch and the console](../../../images/screenshots/overview.webp)
+![The plugdata window, with a synth patch and the console](../../../images/plugdata/overview.webp)
 
 plugdata is fully compatible with the standard Pd distribution ("vanilla"), so existing patches open as-is, and anything you learn here carries over to Pd and the other way around. On top of that, it adds:
 

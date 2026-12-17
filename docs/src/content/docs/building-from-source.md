@@ -3,7 +3,7 @@ title: "Building from source"
 ---
 
 :::note[You probably don't need to do this]
-Building plugdata yourself is only useful if you're contributing to its development or testing a fix. To use plugdata, get it from the [download page](https://plugdata.org/download.html); nightly builds are available there too.
+Building plugdata yourself is only useful if you're contributing to its development or testing a fix. To use plugdata, get it from the [download page](https://plugdata.org/download.html); [nightly builds](https://plugdata.org/download.html#nightly) are available there too.
 :::
 
 ## Quick start

@@ -13,7 +13,7 @@ The window has four parts:
 - the [sidebar](sidebar.md) on the right
 - the **bottom bar**, with options for how the canvas looks and behaves
 
-![The plugdata window](../../../images/screenshots/overview.webp)
+![The plugdata window](../../../images/plugdata/overview.webp)
 
 Hover over a button to see what it does. When no patch is open, the canvas shows a welcome screen with your recent patches.
 
@@ -41,7 +41,7 @@ A **workspace** is a snapshot of your whole session: all open patches, how they'
 
 The :icon-add-object: **add object** button in the toolbar opens a menu of the most used objects, sorted by category and with a search field. Click an object and then click on the canvas, or drag it there directly.
 
-![The add object menu](../../../images/screenshots/add-object-menu.webp)
+![The add object menu](../../../images/plugdata/add-object-menu.webp)
 
 For all other objects, open the **object browser** with the button at the bottom of the menu, or with <kbd>Shift</kbd>+<kbd>?</kbd>. It lists every object with a description. If you know the name, it's quickest to [type it in an empty object](editing-patches.md#creating-renaming-and-deleting-objects).
 
@@ -59,7 +59,7 @@ The :icon-power: **power button** turns signal processing (DSP) on and off (<kbd
 - a shortcut to the audio settings
 - inside a DAW: **latency compensation** and **tail length**, see [Building plugins](building-plugins.md)
 
-![The DSP options menu](../../../images/screenshots/power-menu.webp)
+![The DSP options menu](../../../images/plugdata/power-menu.webp)
 
 ### Limiter
 
@@ -71,7 +71,7 @@ Oversampling runs your patch at 2, 4 or 8 times the sample rate, to reduce [alia
 
 ### Recording
 
-To record what plugdata outputs, click **Record** in the DSP options. While it records, the toolbar shows **Recording** with the elapsed time. Open the DSP options and click **Record** again to stop. A dialog then opens where you choose where to save the recording, its file format, sample rate and bit depth, and whether to normalize it. The recording is taken before the limiter.
+To record what plugdata outputs, click **Record** in the DSP options. While it records, the toolbar shows **Recording** with the elapsed time. To stop, click that **Recording** badge, or click **Record** again in the DSP options. A dialog then opens where you choose where to save the recording, its file format, sample rate and bit depth, and whether to normalize it. The recording is taken before the limiter.
 
 ### Volume
 
@@ -89,7 +89,7 @@ The **CPU meter** shows how much of the available processing time your patch use
 
 With [compiled mode](#compiled-mode) on, the middle of the toolbar shows the **Heavy toolbar**, for exporting your patch with the Heavy compiler. The ▶ button runs the export, the name next to it is the target (such as a Daisy board or a plugin), and the arrow opens the export settings. Hold ▶ to pick a different export type or to only check whether your patch compiles. After an export, a check or cross shows whether it succeeded: click it to see the compiler's output. See [The Heavy toolbar](compiling-patches.md#the-heavy-toolbar).
 
-![The Heavy toolbar](../../../images/screenshots/heavy-toolbar.webp)
+![The Heavy toolbar](../../../images/plugdata/heavy-toolbar.webp)
 
 ## Bottom bar
 
@@ -111,7 +111,7 @@ The **origin** is the top left corner of where your patch starts. Jump there whe
 
 The **magnet** button turns snapping on and off (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>G</kbd>). Its arrow lets you choose what objects snap to while you move them: the **edges** of other objects, their **centers**, or the **grid**. You can also set the grid size there.
 
-![The grid settings](../../../images/screenshots/snap-settings.webp)
+![The grid settings](../../../images/plugdata/snap-settings.webp)
 
 ### Overlays
 
@@ -130,7 +130,7 @@ The **magnet** button turns snapping on and off (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+
 
 Under the connection overlays, the **Debug** switch is on by default: hover over a connection to see the data passing through it.
 
-![The overlay menu](../../../images/screenshots/overlay-menu.webp)
+![The overlay menu](../../../images/plugdata/overlay-menu.webp)
 
 ### Edit and run mode
 
@@ -140,7 +140,7 @@ The :icon-edit-mode: **mode button** switches between edit and run mode (<kbd>Cm
 
 Besides [files](#saving-and-loading) and [workspaces](#workspaces), the :icon-menu: **main menu** contains the items below. The two circles at the top switch between your two active [themes](settings.md#themes), light and dark by default. Each circle is filled with its theme's background colour.
 
-![The main menu, with the compiler submenu open](../../../images/screenshots/compiler-menu.webp)
+![The main menu, with the compiler submenu open](../../../images/plugdata/compiler-menu.webp)
 
 ### Compiled mode
 

@@ -12,7 +12,7 @@ Objects are written in square brackets in these docs: `[notein]` is the object n
 
 Open the audio settings with the :icon-chevron: arrow next to the :icon-power: power button in the toolbar and choose **Audio Settings...**, or go to **Settings > Audio** in the main menu. There you can set:
 
-![The audio settings](../../../images/screenshots/audio-settings.webp)
+![The audio settings](../../../images/plugdata/audio-settings.webp)
 
 - **Device type**: the audio driver to use, for example CoreAudio (macOS), WASAPI or ASIO (Windows), and ALSA or JACK (Linux)
 - **Output and input device**: your audio interface or built-in sound card
@@ -21,7 +21,7 @@ Open the audio settings with the :icon-chevron: arrow next to the :icon-power: p
 
 To check that sound works, turn your volume down, click **Copy** below and paste the patch on an empty canvas with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>V</kbd>. Then turn on audio processing (DSP) with the :icon-power: power button. You should hear a steady tone. [Creating your first patch](first-patch.md#a-sine-wave) explains how this patch works.
 
-![The sine wave patch](../../../images/screenshots/sine-wave.webp)
+![The sine wave patch](../../../images/plugdata/sine-wave.webp)
 
 ```
 #X floatatom 50 20 5 0 0 0 - - - 0;
@@ -66,7 +66,7 @@ The plugin has no audio device settings, since the DAW sets the sample rate and 
 
 This is the simple synth from [Creating your first patch](first-patch.md#a-simple-synth), with `[notein]` in place of the on-screen keyboard. Its first two outlets send the note number and the velocity (how hard the key is pressed) of every note the track plays.
 
-![The simple synth, played by notein](../../../images/screenshots/daw-midi-in.webp)
+![The simple synth, played by notein](../../../images/plugdata/daw-midi-in.webp)
 
 ```
 #X obj 50 20 notein;
@@ -98,7 +98,7 @@ This synth plays one note at a time. To play chords, use the [polyphonic synth](
 
 `[free.rev~]` is a stereo reverb. Its arguments set the decay, the damping of high frequencies, the stereo width and the wet/dry mix, each from 0 to 1.
 
-![A reverb effect patch](../../../images/screenshots/daw-fx.webp)
+![A reverb effect patch](../../../images/plugdata/daw-fx.webp)
 
 ```
 #X obj 50 20 adc~;
@@ -114,7 +114,7 @@ This synth plays one note at a time. To play chords, use the [polyphonic synth](
 
 plugdata can also play other instruments in your DAW. This patch is the random melody from [Messages, math and timing](math-and-timing.md#a-random-melody). Switch to run mode and click the toggle to start it. `[makenote]` sends a note-off for every note, so notes don't hang.
 
-![The random melody patch](../../../images/screenshots/random-melody.webp)
+![The random melody patch](../../../images/plugdata/random-melody.webp)
 
 ```
 #X obj 50 20 tgl 20 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1;
@@ -139,7 +139,7 @@ How to get the MIDI from plugdata to another instrument differs per DAW.
 
 #### Ableton Live
 
-![Ableton Live with three MIDI tracks named plugdata, MIDI BRIDGE and RECEIVER, with the routing settings marked a to h](../../../images/live-midiout.png)
+![Ableton Live with three MIDI tracks named plugdata, MIDI BRIDGE and RECEIVER, with the routing settings marked a to h](../../../images/daw/live-midiout.webp)
 
 1. Create a MIDI track with the VST3 version of **plugdata** on it, not the AU version *(a)*.
 2. Create an empty MIDI track, named **MIDI BRIDGE** here *(b)*. In its **MIDI From** menu, select the **plugdata** track *(c)*, and in the menu below it, select **plugdata**. Set **Monitor** to **In** *(d)*.
@@ -150,14 +150,14 @@ How to get the MIDI from plugdata to another instrument differs per DAW.
 
 #### Bitwig Studio
 
-![Bitwig Studio with plugdata and an instrument after it on the same track](../../../images/bitwig-a1.png)
+![Bitwig Studio with plugdata and an instrument after it on the same track](../../../images/daw/bitwig-a1.webp)
 
 1. Add **plugdata** to an empty MIDI track.
 2. Add the instrument that should play plugdata's notes on the same track, right after **plugdata**.
 
 #### Reaper
 
-![Reaper with a plugdata track and a RECEIVER track, with their Route buttons marked c1 and c2](../../../images/reaper-midiout.png)
+![Reaper with a plugdata track and a RECEIVER track, with their Route buttons marked c1 and c2](../../../images/daw/reaper-midiout.webp)
 
 1. Add **plugdata** to an empty track.
 2. Add another track, named **RECEIVER** here, and load the instrument that should play plugdata's notes on it.
@@ -165,24 +165,24 @@ How to get the MIDI from plugdata to another instrument differs per DAW.
 
 #### Ardour
 
-![Ardour's editor mixer strip with an instrument below plugdata, marked a](../../../images/ardour-midiout.png)
+![Ardour's editor mixer strip with an instrument below plugdata, marked a](../../../images/daw/ardour-midiout.webp)
 
 1. Add **plugdata** as an instrument to an empty MIDI track.
 2. Open the **Editor Mixer** with <kbd>Shift</kbd>+<kbd>E</kbd>. In the strip of the **plugdata** track, add the instrument that should play plugdata's notes, right below **plugdata** *(a)*.
 
 #### FL Studio
 
-![The wrapper settings of plugdata in FL Studio, with the MIDI output port set to 1](../../../images/fl-midiout1.png)
+![The wrapper settings of plugdata in FL Studio, with the MIDI output port set to 1](../../../images/daw/fl-midiout1.webp)
 
 1. Add **plugdata** to the channel rack.
 2. In the plugin's window, click the **Detailed settings** button *(a)* and open the **VST wrapper settings** *(b)*. Set a MIDI **Output port** *(c)*.
 3. Add the instrument that should play plugdata's notes to another channel. In its **VST wrapper settings**, set the **Input port** to the same number *(d)*.
 
-![The wrapper settings of an instrument in FL Studio, with the MIDI input port set to 1](../../../images/fl-midiout2.png)
+![The wrapper settings of an instrument in FL Studio, with the MIDI input port set to 1](../../../images/daw/fl-midiout2.webp)
 
 #### Studio One
 
-![Studio One with a second instrument track whose input is set to plugdata](../../../images/one-midiout.png)
+![Studio One with a second instrument track whose input is set to plugdata](../../../images/daw/one-midiout.webp)
 
 1. Add **plugdata** to an empty instrument track.
 2. Create a second instrument track, and load the instrument that should play plugdata's notes on it. In its **Instrument input** menu, select **plugdata**.
@@ -191,7 +191,7 @@ How to get the MIDI from plugdata to another instrument differs per DAW.
 
 In Logic, use **plugdata-midi**, which runs as a MIDI effect in front of an instrument.
 
-![Logic's mixer with an instrument as input, marked a, and plugdata-midi in the MIDI FX slot, marked b](../../../images/logic-midiout.png)
+![Logic's mixer with an instrument as input, marked a, and plugdata-midi in the MIDI FX slot, marked b](../../../images/daw/logic-midiout.webp)
 
 1. Add a new **Software Instrument** track, and load the instrument that should play plugdata's notes *(a)*.
 2. In the **Mixer** (<kbd>X</kbd>) or the **Inspector** (<kbd>I</kbd>), add the **plugdata-midi** Audio Unit as a **MIDI FX** *(b)*.

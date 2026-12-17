@@ -43,15 +43,15 @@ Turn on **Compiled mode** from the :icon-menu: main menu, under **Compiler**. It
 - the [add object menu](interface.md#adding-objects) and autocompletion only offer supported objects
 - the [Heavy toolbar](#the-heavy-toolbar) appears in the middle of the toolbar
 
-![The Compiler submenu of the main menu](../../../images/screenshots/compiler-menu.webp)
+![The Compiler submenu of the main menu](../../../images/plugdata/compiler-menu.webp)
 
 <sub>Compiled mode and Compile... in the main menu</sub>
 
-![An unsupported object in compiled mode](../../../images/screenshots/unsupported-object.webp)
+![An unsupported object in compiled mode](../../../images/plugdata/unsupported-object.webp)
 
 <sub>An unsupported object in compiled mode</sub>
 
-![The console warning for an unsupported object](../../../images/screenshots/unsupported-object-warning.webp)
+![The console warning for an unsupported object](../../../images/plugdata/unsupported-object-warning.webp)
 
 <sub>The console warning for an unsupported object</sub>
 
@@ -61,7 +61,7 @@ Compiled mode only checks object names. A patch without warnings can still fail 
 
 In compiled mode, the toolbar has a widget for exporting your patch without leaving the canvas. If the window is too narrow to fit it, it's hidden.
 
-![The Heavy toolbar, with its export settings open](../../../images/screenshots/heavy-toolbar.webp)
+![The Heavy toolbar, with its export settings open](../../../images/plugdata/heavy-toolbar.webp)
 
 Until the toolchain is installed, the widget is a single **Install Heavy toolchain** button, which shows the download progress along its bottom edge. Once it's installed, the widget has three parts:
 
@@ -79,7 +79,7 @@ When you export to a folder, plugdata asks where to save. Flashing a Daisy or OW
 
 **Compile...** in the :icon-menu: main menu, under **Compiler**, opens the compiler window (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>). It has the same targets and settings as the Heavy toolbar, with the targets listed on the left. Click **Export** (or **Flash**) at the bottom right to start.
 
-![The compiler window](../../../images/screenshots/compile-cpp.webp)
+![The compiler window](../../../images/plugdata/compile-cpp.webp)
 
 The settings are shared between the window and the toolbar, and plugdata remembers them for next time.
 
@@ -99,7 +99,7 @@ Generates C/C++ source code, without building it. Use this to embed your patch i
 
 ### Electro-Smith Daisy
 
-![Daisy options](../../../images/screenshots/compile-daisy.webp)
+![Daisy options](../../../images/plugdata/compile-daisy.webp)
 
 Turns your patch into firmware for a Daisy board, and can flash it onto the board for you.
 
@@ -133,7 +133,7 @@ If the output ends with `Error 74`, the firmware was still flashed successfully:
 
 ### DPF Audio Plugin
 
-![Plugin options](../../../images/screenshots/compile-dpf.webp)
+![Plugin options](../../../images/plugdata/compile-dpf.webp)
 
 Builds an audio plugin for a digital audio workstation (DAW) with the [DISTRHO Plugin Framework](https://github.com/DISTRHO/DPF). Unlike a plugin [made with plugdata](building-plugins.md), it doesn't need plugdata to run.
 
@@ -166,7 +166,7 @@ On OWL, controls are assigned with `@raw` instead of `@hv_param`: `[r freq @raw 
 
 ### Pd External
 
-![Pd external options](../../../images/screenshots/compile-pdexternal.webp)
+![Pd external options](../../../images/plugdata/compile-pdexternal.webp)
 
 Turns your patch into an external: an object you can use in plugdata or Pd, which runs as compiled code. This makes a patch faster, and lets you share it as a single object.
 
@@ -204,7 +204,7 @@ These targets generate source code for a plugin for a game audio engine, which y
 Heavy supports most of Pd's basic objects for math, timing, messages, arrays, MIDI and signal processing. It also supports some objects from other libraries:
 
 - the `hv.` abstractions that come with Heavy, such as `[hv.reverb~]`, `[hv.compressor~]` and `[hv.lfo]`
-- Cyclone's signal math, such as `[tanh~]`, `[==~]` and `[cartopol~]`
+- Cyclone's signal math, such as `[tanh~]`, `[bitand~]` and `[cartopol~]`
 - a few ELSE objects and abstractions, such as `[knob]`, `[above]` and `[avg]`
 - Pd's `[rev1~]`, `[rev2~]`, `[rev3~]`, `[hilbert~]` and `[complex-mod~]` abstractions
 

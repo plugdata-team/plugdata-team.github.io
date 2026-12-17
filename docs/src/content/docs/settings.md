@@ -4,7 +4,7 @@ title: "Settings"
 
 Open the settings from the :icon-menu: main menu, or with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>,</kbd>. They're divided into the pages below. The search button at the top left searches all pages.
 
-![The settings window, on the Audio page](../../../images/screenshots/audio-settings.webp)
+![The settings window, on the Audio page](../../../images/plugdata/audio-settings.webp)
 
 ## Audio
 

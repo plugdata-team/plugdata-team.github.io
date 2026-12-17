@@ -26,7 +26,7 @@ There's also a Homebrew cask, maintained by the community, which may be out of d
 
 ### Linux
 
-Download the `.tar.xz` archive for your distribution and processor (x64 or aarch64). For a Raspberry Pi, use the Debian aarch64 build. After unpacking it:
+Download the `.tar.xz` archive for your distribution and processor (x64 or aarch64). For a Raspberry Pi, use the Debian aarch64 build, or the Raspberry Pi OS build from the [nightly builds](#nightly-builds). After unpacking it:
 
 - run the app from the `Standalone` folder
 - copy everything in the `VST3`, `LV2` and `CLAP` folders to `~/.vst3`, `~/.lv2` and `~/.clap`. Don't leave out the `plugdata-resources.bin` file in the `CLAP` folder: the CLAP plugins need it.
@@ -39,7 +39,7 @@ Install plugdata from the [App Store](https://apps.apple.com/us/app/plugdata/id6
 
 ### Nightly builds
 
-To try upcoming features, the download page also offers nightly builds. These can be less stable than releases.
+To try upcoming features, the download page also offers [nightly builds](https://plugdata.org/download.html#nightly). These can be less stable than releases.
 
 You don't need to [build plugdata from source](building-from-source.md) to use it. That's only needed if you want to work on plugdata itself.
 

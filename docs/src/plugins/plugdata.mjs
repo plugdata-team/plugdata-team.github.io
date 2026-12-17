@@ -1,7 +1,7 @@
 // Markdown extras:
 //   code blocks    -> <code-box> (../../../code-box.js)
 //   `[object args]` -> link to the object's page in the online reference
-//   :icon-name:    -> plugdata UI icon from images/icons/name.svg
+//   :icon-name:    -> plugdata UI icon from src/icons/name.svg
 //   page.md links  -> page URLs
 import { readFileSync } from 'node:fs';
 import { resolve } from '../reference.mjs';
@@ -15,7 +15,7 @@ const textOf = (node) => node.value ?? node.children?.map(textOf).join('') ?? ''
 function icons(value) {
   return value.split(/:icon-([a-z-]+):/).map((part, i) => {
     if (i % 2 === 0) return text(part);
-    const src = `data:image/svg+xml,${encodeURIComponent(file(`../../images/icons/${part}.svg`))}`;
+    const src = `data:image/svg+xml,${encodeURIComponent(file(`../icons/${part}.svg`))}`;
     return element('img', { className: ['ui-icon'], src, alt: '' });
   });
 }

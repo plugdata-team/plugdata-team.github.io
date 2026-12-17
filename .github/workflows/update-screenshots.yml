@@ -32,7 +32,7 @@ jobs:
           args=()
           for name in $ONLY; do args+=(--only "$name"); done
           if [ -n "$PLUGDATA" ]; then args+=(--plugdata "$PLUGDATA"); fi
-          python3 docs/images/screenshots/screenshot.py docs/images/screenshots/screenshots.json "${args[@]}"
+          python3 docs/scripts/screenshots/screenshot.py docs/scripts/screenshots/screenshots.json "${args[@]}"
 
       - name: Commit and deploy if changed
         env:
@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/images/screenshots
+          git add docs/images/plugdata
           if git diff --cached --quiet; then
             echo 'No changes to commit.'
           else

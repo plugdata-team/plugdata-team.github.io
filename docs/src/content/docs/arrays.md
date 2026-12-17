@@ -20,7 +20,7 @@ In run mode, you can draw into an array by dragging the mouse over it.
 
 Here's a melody stored in an array called `melody`, played by a sequencer much like the drum sequencer from [Messages, math and timing](math-and-timing.md). Paste it, switch to run mode and click the toggle. Then draw into the array while it plays: each of the 16 steps is a note, from 0 at the bottom to 12 (an octave higher) at the top. Drawn values don't snap to whole numbers, but `[noteout]` rounds them down to whole notes.
 
-![The step sequencer patch and its array](../../../images/screenshots/step-sequencer.webp)
+![The step sequencer patch and its array](../../../images/plugdata/step-sequencer.webp)
 
 ```
 #X obj 50 20 tgl 20 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1;
@@ -56,7 +56,7 @@ Audio is just a long series of numbers, so it fits in an array too: one value pe
 
 `[sfload]` loads audio files into arrays. It supports practically any audio format, including WAV, AIFF, FLAC, MP3 and OGG. `[tabplay~]` plays an array back as a signal:
 
-![The audio file player patch](../../../images/screenshots/audio-file-player.webp)
+![The audio file player patch](../../../images/plugdata/audio-file-player.webp)
 
 ```
 #X obj 50 20 bng 25 250 50 0 empty empty empty 0 -8 0 12 #dfdfdf #000000 #000000;

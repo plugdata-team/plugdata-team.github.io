@@ -47,11 +47,11 @@ Some DAWs need to be told to send keyboard input to the plugin window instead of
 
 - In Ardour, click the keyboard icon in the upper right corner of the plugin window:
 
-    ![Ardour](../../../images/ardour-keyboard.png)
+    ![Ardour](../../../images/daw/ardour-keyboard.webp)
 
 - In REAPER, enable **Send all keyboard input to plug-in** in the FX menu of the plugin window:
 
-    ![REAPER](../../../images/reaper-keyboard.png)
+    ![REAPER](../../../images/daw/reaper-keyboard.webp)
 
 With this enabled, shortcuts and typing work normally.
 

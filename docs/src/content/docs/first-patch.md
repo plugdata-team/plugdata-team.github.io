@@ -11,7 +11,7 @@ Turn your speakers or headphones down before turning DSP on, and keep the volume
 
 plugdata has a **limiter** that protects you from the worst of it: it keeps the output from going above a set level, no matter what the patch does. It's on by default; the **Limit** button next to the :icon-power: power button shows whether it's active. Click the :icon-chevron: arrow next to the power button to set its level. Leave it on while you experiment.
 
-![Limiter and oversampling settings](../../../images/screenshots/power-menu.webp)
+![Limiter and oversampling settings](../../../images/plugdata/power-menu.webp)
 :::
 
 ## A sine wave
@@ -24,11 +24,11 @@ Create a new patch, then place these three objects below each other:
 
 Connect the outlet of `[osc~]` to the left inlet of `[*~]`. Then connect the outlet of `[*~]` to **both** inlets of `[dac~]`: the left inlet is your left speaker, the right inlet the right one.
 
-Turn on DSP with the :icon-power: power button in the toolbar. You should hear a steady tone.
+Make sure DSP is on: the :icon-power: power button in the toolbar should be on (it is by default). You should hear a steady tone.
 
 Now let's control the pitch. Add a **number box** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>3</kbd>) above `[osc~]` and connect it to the left inlet. Switch to run mode (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>E</kbd>) and drag the number up and down: the pitch follows.
 
-![The sine wave patch](../../../images/screenshots/sine-wave.webp)
+![The sine wave patch](../../../images/plugdata/sine-wave.webp)
 
 ```
 #X floatatom 50 20 5 0 0 0 - - - 0;
@@ -70,7 +70,7 @@ Connect everything as in the patch below. Most connections go straight down; the
 
 Then switch to run mode, turn on DSP and click the keys. Turn the knob while holding a note to hear the pulse width change.
 
-![The simple synth patch](../../../images/screenshots/simple-synth.webp)
+![The simple synth patch](../../../images/plugdata/simple-synth.webp)
 
 ```
 #X obj 50 20 keyboard 17 80 3 3 0 0 empty empty;
@@ -140,7 +140,7 @@ Create a new patch with these objects:
 
 Connect them as in the patch below. The knobs can send their numbers straight to multichannel objects: a single number applies to all channels.
 
-![The polyphonic synth patch](../../../images/screenshots/polyphonic-synth.webp)
+![The polyphonic synth patch](../../../images/plugdata/polyphonic-synth.webp)
 
 ```
 #X obj 50 20 keyboard 17 80 3 3 0 0 empty empty;

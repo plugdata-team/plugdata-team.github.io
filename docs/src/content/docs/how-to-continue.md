@@ -12,7 +12,7 @@ The :icon-add-object: **add object** button in the toolbar opens a menu with the
 
 The **object browser** lists *every* available object by library and category. Open it with the button at the bottom of the add object menu, or with <kbd>Shift</kbd>+<kbd>?</kbd>. Search it by name or description, and read the reference of each object before placing it.
 
-![The object browser](../../../images/screenshots/object-browser.webp)
+![The object browser](../../../images/plugdata/object-browser.webp)
 
 The [object reference](reference.md) on this website has the same information as the object browser, so you can look things up without opening plugdata.
 
@@ -48,11 +48,11 @@ Right-click any object and choose **Help** to open its help patch: a working exa
 
 The :icon-reference: **Reference** panel in the sidebar describes the selected object: its inlets and outlets, arguments and methods. You can also right-click an object and choose **Reference**.
 
-![The reference panel](../../../images/screenshots/reference-panel.webp)
+![The reference panel](../../../images/plugdata/reference-panel.webp)
 
 The :icon-documentation: **documentation browser** in the sidebar lets you browse all help files and tutorials that come with plugdata.
 
-![The documentation browser](../../../images/screenshots/documentation-browser.webp)
+![The documentation browser](../../../images/plugdata/documentation-browser.webp)
 
 ## Learning from other patches
 

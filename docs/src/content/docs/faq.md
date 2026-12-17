@@ -14,7 +14,7 @@ plugdata comes with the ELSE, cyclone, heavylib and pdlua libraries built in. Yo
 
 ## I know Max. How does plugdata compare?
 
-Pure Data and Max share their origins (both started with Miller Puckette), so the basics are the same: objects, inlets and outlets, hot and cold inlets, message boxes, and signal objects ending in `~`. Some differences:
+Pure Data and Max share their origins (both started with Miller Puckette), so the basics are the same: objects, inlets and outlets, hot and cold inlets, message boxes, and signal objects ending in `~`. Miller explains the differences in [Pd vs. MAX](https://msp.ucsd.edu/Pd_documentation/2.theory.of.operation.htm#s2.11) in the Pd manual. Some differences that matter most in practice:
 
 - In Pd, the position of objects never affects the order of messages. Use `[trigger]` whenever the order matters (see [Message order](math-and-timing.md#message-order)).
 - A subpatch is `[pd name]` instead of `[p name]`, and graph-on-parent does the job of `[bpatcher]`. See [Subpatches and abstractions](subpatches.md).

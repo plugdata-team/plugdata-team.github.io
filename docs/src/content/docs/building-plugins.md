@@ -12,7 +12,7 @@ In **plugin mode**, plugdata hides its toolbars, sidebar and tabs, and shows onl
 
 Open it from the mode menu in the bottom bar (the :icon-chevron: arrow next to the :icon-edit-mode: edit mode button), or with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. The bar at the top has a menu to scale the interface up or down, and a button to go back to the editor.
 
-![A patch in plugin mode](../../../images/screenshots/plugin-mode.webp)
+![A patch in plugin mode](../../../images/plugdata/plugin-mode.webp)
 
 ### Choosing what plugin mode shows
 
@@ -54,7 +54,7 @@ To let the DAW automate your patch, like any other plugin, the patch needs **par
 2. Click **Add new parameter**. Give it a name, then click the `>` arrow at its left to set its range and mode (for example logarithmic, for frequencies).
 3. In your patch, create `[param]` with the parameter's name, for example `[param cutoff]`. Alternatively, drag the parameter from the panel onto the canvas, which creates its `[param]` object for you.
 
-   ![The automation parameters panel](../../../images/screenshots/parameters-panel.webp)
+   ![The automation parameters panel](../../../images/plugdata/parameters-panel.webp)
 
 `[param cutoff]` outputs the parameter's value whenever the DAW changes it, and sending it a number changes the parameter in the DAW. To control it with a knob, connect the knob's outlet to `[param]`, and the outlet of `[param]` to the knob, so automation moves the knob too. This doesn't cause a feedback loop: `[param]` doesn't send a value to the DAW if it's the same as the last value it got from the DAW.
 
@@ -72,7 +72,7 @@ Or give `[param]` a second argument of 1, like `[param cutoff 1]`, to do this au
 
 Here's a replacement for the clock of the [drum sequencer](math-and-timing.md#a-drum-sequencer) that follows the DAW: instead of running its own `[metro]`, it calculates each step from the DAW's position, so it always stays in sync, also when the tempo changes or you start halfway through the song.
 
-![The DAW-synced clock patch](../../../images/screenshots/playhead-clock.webp)
+![The DAW-synced clock patch](../../../images/plugdata/playhead-clock.webp)
 
 ```
 #X obj 50 20 playhead, f 56;
