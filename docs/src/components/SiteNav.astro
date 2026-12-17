@@ -1,10 +1,11 @@
 ---
 const links = ['Home', 'About', 'Download', 'Documentation', 'Support', 'Store'];
+const docs = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 ---
 
 <nav aria-label="Primary">
   {links.map((label) => (
-    <a href={label === 'Home' ? '/index.html' : label === 'Documentation' ? '/docs/' : `/${label.toLowerCase()}.html`} class:list={{ active: label === 'Documentation' }}>
+    <a href={label === 'Home' ? '/index.html' : label === 'Documentation' ? docs : `/${label.toLowerCase()}.html`} class:list={{ active: label === 'Documentation' }}>
       {label}
     </a>
   ))}

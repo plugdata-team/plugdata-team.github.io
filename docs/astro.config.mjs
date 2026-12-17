@@ -3,7 +3,7 @@ import starlight from '@astrojs/starlight';
 import { defineConfig, sharpImageService } from 'astro/config';
 import plugdata from './src/plugins/plugdata.mjs';
 
-const base = '/docs';
+const base = process.env.DOCS_BASE ?? '/docs';
 
 export default defineConfig({
   site: 'https://plugdata.org',
@@ -35,6 +35,8 @@ export default defineConfig({
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/eT2RxdF9Nq' },
       ],
       head: [
+        // A preview under another base path stays out of search engines
+        ...(process.env.DOCS_BASE ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }] : []),
         {
           tag: 'link',
           attrs: {

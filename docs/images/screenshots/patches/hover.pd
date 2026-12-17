@@ -1,6 +1,6 @@
 #N canvas 0 0 450 300 12;
 #X obj 40 30 loadbang;
-#X msg 40 70 689.0625;
+#X msg 40 70 440;
 #X obj 40 130 osc~;
 #X obj 40 190 *~ 0.5;
 #X obj 40 250 dac~;

@@ -32,7 +32,7 @@ jobs:
           args=()
           for name in $ONLY; do args+=(--only "$name"); done
           if [ -n "$PLUGDATA" ]; then args+=(--plugdata "$PLUGDATA"); fi
-          python3 docs-screenshots/screenshot.py docs-screenshots/screenshots.json "${args[@]}"
+          python3 docs/images/screenshots/screenshot.py docs/images/screenshots/screenshots.json "${args[@]}"
 
       - name: Commit and deploy if changed
         env:
