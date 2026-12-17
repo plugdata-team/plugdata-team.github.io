@@ -1,0 +1,17 @@
+{
+  "name": "plugdata-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/fetch-docs.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/fetch-docs.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.2"
+  }
+}

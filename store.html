@@ -11,6 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
+    /* ---------- Compact headers ---------- */
+    #view-list .page-hero .inner, #view-item .page-hero .inner { padding: 1.75rem 0; }
+    #view-list .page-hero h1, #view-item .page-hero h1 { font-size: 1.75rem; line-height: 1.25; }
+    #view-list .page-hero .sub, #view-item .page-hero .sub { margin-top: 0.25rem; font-size: 0.9375rem; }
+    #view-list .section, #view-item .section { padding: 2rem 0; }
+    #view-list .section-head, #view-item .section-head { margin-bottom: 1.25rem; }
+    #view-list .section-head h2, #view-item .section-head h2 { font-size: 1.375rem; }
+
     /* ---------- Store tiles as anchors ---------- */
     a.store-item {
       text-decoration: none; color: inherit;
@@ -51,7 +59,7 @@
       display: inline-flex; align-items: center; gap: 0.375rem;
       font-size: 0.8125rem; font-weight: 500;
       color: hsl(var(--muted-foreground));
-      margin-bottom: 2rem;
+      margin-bottom: 0.75rem;
       text-decoration: none;
       transition: color 0.15s;
     }
@@ -140,7 +148,6 @@
     .item-meta-row .label { color: hsl(var(--muted-foreground)); }
     .item-meta-row .value {
       margin-left: auto; font-weight: 500;
-      font-family: var(--font-mono);
       font-size: 0.8125rem;
       color: hsl(var(--foreground));
     }
@@ -183,7 +190,7 @@
         <a href="index.html" data-nav-link>Home</a>
         <a href="about.html" data-nav-link>About</a>
         <a href="download.html" data-nav-link>Download</a>
-        <a href="documentation.html" data-nav-link>Documentation</a>
+        <a href="docs/" data-nav-link>Documentation</a>
         <a href="support.html" data-nav-link>Support</a>
         <a href="store.html" data-nav-link>Store</a>
       </nav>
@@ -199,7 +206,7 @@
       <a href="index.html" data-nav-link>Home</a>
       <a href="about.html" data-nav-link>About</a>
       <a href="download.html" data-nav-link>Download</a>
-      <a href="documentation.html" data-nav-link>Documentation</a>
+      <a href="docs/" data-nav-link>Documentation</a>
       <a href="support.html" data-nav-link>Support</a>
       <a href="store.html" data-nav-link>Store</a>
     </nav>
@@ -221,7 +228,7 @@
   </section>
 
   <!-- Featured carousel (revealed by main.js when highlights exist) -->
-  <section class="section" style="padding-bottom: 3rem;" data-carousel-section hidden>
+  <section class="section" data-carousel-section hidden>
     <div class="container">
       <div class="carousel" data-carousel>
         <div class="carousel-viewport">
@@ -239,7 +246,7 @@
   </section>
 
   <!-- All patches grid (populated by main.js) -->
-  <section class="section" style="padding-top: 3rem;">
+  <section class="section">
     <div class="container">
       <div class="section-head">
         <h2>Browse the store.</h2>
@@ -298,7 +305,7 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top: 3rem;">
+    <section class="section">
       <div class="container">
         <div class="split item-split">
           <div class="screenshot-frame">
@@ -347,7 +354,7 @@
   <div class="container">
     <div class="top">
       <div><a href="index.html" class="brand"><img src="assets/plugdata-logo.png" alt="" width="28" height="28" /><span>plugdata</span></a><p class="blurb">A free, open-source visual programming environment for audio.</p></div>
-      <div><h4>Project</h4><ul><li><a href="about.html">About</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="reference.html">Reference</a></li><li><a href="support.html">Support</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="about.html">About</a></li><li><a href="docs/">Documentation</a></li><li><a href="docs/reference/">Reference</a></li><li><a href="support.html">Support</a></li></ul></div>
       <div><h4>Get plugdata</h4><ul><li><a href="download.html">Download</a></li><li><a href="store.html">Store</a></li><li><a href="https://github.com/plugdata-team/plugdata/releases" target="_blank" rel="noreferrer">Releases</a></li></ul></div>
       <div><h4>Community</h4><ul><li><a href="https://github.com/plugdata-team/plugdata" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="https://discord.gg/eT2RxdF9Nq" target="_blank" rel="noreferrer">Discord</a></li><li><a href="https://github.com/sponsors/timothyschoen" target="_blank" rel="noreferrer">Sponsor</a></li></ul></div>
     </div>

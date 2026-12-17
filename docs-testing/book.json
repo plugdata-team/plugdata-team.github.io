@@ -1,9 +1,0 @@
-{
-    "title": "plugdata documentation",
-    "plugins": [
-        "collapsible-chapters"
-    ],
-    "styles": {
-        "website": "styles/website.css"
-    }
-}

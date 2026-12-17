@@ -1,0 +1,50 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import logo from '../../../assets/plugdata-logo.png';
+import SiteNav from './SiteNav.astro';
+---
+
+<div class="bar">
+  <a class="brand" href="/index.html"><img src={logo.src} alt="" width="26" height="26" />plugdata</a>
+  <div class="search"><Search /></div>
+  <div class="sl-hidden md:sl-flex"><SiteNav /></div>
+  <div class="icons sl-hidden md:sl-flex"><SocialIcons /></div>
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--sl-color-white);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .bar :global(nav) {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .icons {
+    gap: 0.25rem;
+  }
+  /* Shown at the top of the sidebar; docs.css makes room for it */
+  @media (min-width: 50rem) {
+    :global([data-has-sidebar]) .search {
+      position: fixed;
+      inset-block-start: var(--sl-nav-height);
+      inset-inline-start: 0;
+      width: calc(var(--sl-sidebar-width) - 1px);
+      padding: 1rem var(--sl-sidebar-pad-x) 0.5rem;
+      background: var(--sl-color-bg-sidebar);
+    }
+  }
+</style>

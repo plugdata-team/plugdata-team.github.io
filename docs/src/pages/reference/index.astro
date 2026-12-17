@@ -1,0 +1,146 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { isSignal, objects } from '../../reference.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const origins = [...new Set(objects.map((object) => object.origin))].sort();
+const categories = [...new Set(objects.flatMap((object) => object.data.categories ?? []))].sort();
+const description = 'Searchable documentation for every object included with plugdata.';
+---
+
+<StarlightPage frontmatter={{ title: 'Object reference', description, tableOfContents: false, prev: false, next: false }}>
+  <form class="ref not-content">
+    <div class="ref-search">
+      <input name="q" type="search" aria-label="Search objects" placeholder='Search objects: "osc", "filter", "reverb"…' autocomplete="off" spellcheck="false" />
+      <kbd>/</kbd>
+    </div>
+
+    <div class="ref-chips">
+      {['all', ...origins].map((origin) => (
+        <label>
+          <input type="radio" name="origin" value={origin} checked={origin === 'all'} />
+          <span>{origin === 'all' ? 'All' : origin} <small>{objects.filter((o) => origin === 'all' || o.origin === origin).length}</small></span>
+        </label>
+      ))}
+    </div>
+
+    <details>
+      <summary>Filters <small class="ref-active"></small></summary>
+      <fieldset class="ref-chips">
+        <legend>Type</legend>
+        {['All', 'Signal', 'Data'].map((label) => (
+          <label><input type="radio" name="type" value={label.toLowerCase()} checked={label === 'All'} /><span>{label}</span></label>
+        ))}
+      </fieldset>
+      <fieldset class="ref-chips">
+        <legend>Categories</legend>
+        {categories.map((category) => (
+          <label><input type="checkbox" name="category" value={category} /><span>{category}</span></label>
+        ))}
+      </fieldset>
+      <button type="button" class="ref-clear">Clear filters</button>
+    </details>
+
+    <p class="ref-status" aria-live="polite">{objects.length} objects</p>
+
+    <div class="ref-grid" data-pagefind-ignore>
+      {objects.map(({ key, origin, name, display, aliases, path, data }) => (
+        <a
+          class="ref-card"
+          href={base + path}
+          data-key={key}
+          data-origin={origin}
+          data-type={[...data.inlets, ...data.outlets].some(isSignal) ? 'signal' : 'data'}
+          data-categories={data.categories.join('|')}
+          data-names={JSON.stringify([display, name, ...aliases])}
+          data-body={data.body || undefined}
+        >
+          <strong>{display}</strong>
+          <span class={`origin origin-${origin}`}>{origin}</span>
+          <span class="desc">{data.description}</span>
+        </a>
+      ))}
+    </div>
+
+    <p class="ref-empty" hidden>No objects match your search. Audio-rate versions of objects end in <code>~</code>.</p>
+  </form>
+</StarlightPage>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.ref')!;
+  const grid = form.querySelector('.ref-grid')!;
+  const items = ([...grid.children] as HTMLAnchorElement[]).map((card, index) => ({
+    card,
+    index,
+    names: (JSON.parse(card.dataset.names!) as string[]).map((name) => name.toLowerCase()),
+    categories: card.dataset.categories!.split('|'),
+    texts: [card.querySelector('.desc')!.textContent!, card.dataset.categories!, card.dataset.body ?? ''].map((text) => text.toLowerCase()),
+  }));
+
+  // Names count for more than the description, categories and body, in that order
+  function score({ names, texts }: (typeof items)[number], tokens: string[]) {
+    let total = 0;
+    for (const token of tokens) {
+      const name = Math.max(...names.map((n) => (n === token ? 1000 : n.startsWith(token) ? 500 : n.includes(token) ? 200 : 0)));
+      const text = texts.findIndex((t) => t.includes(token));
+      if (!name && text < 0) return -1;
+      total += name || [50, 30, 10][text];
+    }
+    return tokens.length ? total - Math.min(names[0].length, 40) * 0.2 : 0;
+  }
+
+  function update() {
+    const data = new FormData(form);
+    const origin = data.get('origin');
+    const type = data.get('type');
+    const categories = data.getAll('category') as string[];
+    const tokens = String(data.get('q')).toLowerCase().split(/\s+/).filter(Boolean);
+
+    const results = items.map((item) => {
+      const inScope =
+        (origin === 'all' || item.card.dataset.origin === origin) &&
+        (type === 'all' || item.card.dataset.type === type) &&
+        (!categories.length || categories.some((category) => item.categories.includes(category)));
+      return { ...item, score: inScope ? score(item, tokens) : -1 };
+    });
+    results.sort((a, b) => b.score - a.score || a.index - b.index);
+    results.forEach(({ card, score }) => (card.hidden = score < 0));
+    grid.append(...results.map(({ card }) => card));
+
+    const shown = results.filter(({ score }) => score >= 0).length;
+    form.querySelector('.ref-status')!.textContent = `${shown} / ${items.length} objects`;
+    form.querySelector<HTMLElement>('.ref-empty')!.hidden = shown > 0;
+    form.querySelector('.ref-active')!.textContent = String(categories.length + (type === 'all' ? 0 : 1) || '');
+
+    // Kept in the URL, so that going back from an object restores the search
+    const params = new URLSearchParams([...data].filter(([, value]) => value && value !== 'all') as string[][]);
+    history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''));
+  }
+
+  function restore(params: URLSearchParams) {
+    for (const input of form.querySelectorAll('input')) {
+      if (input.type === 'search') input.value = params.get(input.name) ?? '';
+      else if (input.type === 'radio') input.checked = input.value === (params.get(input.name) ?? 'all');
+      else input.checked = params.getAll(input.name).includes(input.value);
+    }
+  }
+
+  // Links to the old reference page arrive as #origin%2Fname
+  const linked = location.hash && items.find(({ card }) => card.dataset.key === decodeURIComponent(location.hash.slice(1)));
+  if (linked) location.replace(linked.card.href);
+
+  restore(new URLSearchParams(location.search));
+  update();
+
+  form.addEventListener('input', update);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.querySelector('.ref-clear')!.addEventListener('click', () => {
+    for (const input of form.querySelectorAll<HTMLInputElement>('details input')) input.checked = input.value === 'all';
+    update();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || (event.target as Element).matches('input, textarea')) return;
+    event.preventDefault();
+    form.querySelector<HTMLInputElement>('[name="q"]')!.select();
+  });
+</script>

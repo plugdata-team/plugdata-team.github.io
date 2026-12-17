@@ -10,3 +10,6 @@ _book/
 /docs-review.md
 /plugdata-discovery/
 /screenshots/
+dist/
+.astro/
+.plugdata/

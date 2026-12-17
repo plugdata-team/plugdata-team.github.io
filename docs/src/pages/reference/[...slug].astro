@@ -1,0 +1,77 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Linked from '../../components/reference/Linked.astro';
+import { isSignal, objects } from '../../reference.mjs';
+
+export function getStaticPaths() {
+  return objects.map((object) => ({ params: { slug: object.path.slice('/reference/'.length, -1) }, props: { object } }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { origin, display, aliases, data } = Astro.props.object;
+const { description, body, categories = [], inlets = [], outlets = [] } = data;
+
+const ports = [['Inlets', inlets], ['Outlets', outlets]];
+const tables = [
+  ['Arguments', ['#', 'Type', 'Default', 'Description'], data.arguments?.map((a, i) => [i + 1, a.type, a.default || '—', a.description])],
+  ['Methods', ['Message', 'Description'], data.methods?.map((m) => [m.type, m.description])],
+  ['Flags', ['Flag', 'Description'], data.flags?.map((f) => [f.name, f.description])],
+].filter(([, , rows]) => rows?.length);
+const headings = [body && 'Description', 'Inlets', 'Outlets', ...tables.map(([title]) => title)]
+  .filter(Boolean)
+  .map((text) => ({ depth: 2, slug: text.toLowerCase(), text }));
+---
+
+<StarlightPage frontmatter={{ title: `[${display}]`, description, prev: false, next: false }} headings={headings}>
+  <div class="object not-content">
+    <a class="back" href={`${base}/reference/`}>← All objects</a>
+    <p class="tags">
+      <span class={`origin origin-${origin}`}>{origin}</span>
+      {categories.map((category) => <span class="category">{category}</span>)}
+    </p>
+    <p class="tagline">{description}</p>
+    {aliases.length > 0 && <p class="aliases">Also known as {aliases.map((alias) => <code>{alias}</code>)}</p>}
+    <div class="object-viz">
+      <div class="object-box" style={`min-width: ${Math.max(inlets.length, outlets.length) * 20}px`}>
+        {display}
+        {ports.map(([side, list]) => (
+          <span class={`ports ${side.toLowerCase()}`}>{list.map((port) => <i class:list={{ signal: isSignal(port) }} />)}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {body && <h2 id="description">Description</h2>}
+  {body && <p class="object-body"><Linked text={body} /></p>}
+
+  {ports.map(([title, list]) => (
+    <Fragment>
+      <h2 id={title.toLowerCase()}>{title}</h2>
+      {list.length === 0 && <p>None documented.</p>}
+      {list.map((port, i) => (
+        <div class="port not-content">
+          <p>{title.slice(0, -1)} {i + 1}{port.repeat && ' (repeats)'}</p>
+          <dl>
+            {port.messages.map((message) => (
+              <div><dt><code>{message.type}</code></dt><dd><Linked text={message.description} /></dd></div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </Fragment>
+  ))}
+
+  {tables.map(([title, columns, rows]) => (
+    <Fragment>
+      <h2 id={title.toLowerCase()}>{title}</h2>
+      <table>
+        <thead><tr>{columns.map((column) => <th>{column}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>{row.map((cell, i) => <td>{i === row.length - 1 ? <Linked text={cell} /> : <code>{cell}</code>}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </Fragment>
+  ))}
+</StarlightPage>

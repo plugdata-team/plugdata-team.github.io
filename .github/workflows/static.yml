@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Picks up changes to the object documentation in the plugdata repository
+  schedule:
+    - cron: '0 0 * * 0'
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -30,6 +34,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build documentation
+        run: |
+          npm ci --prefix docs
+          npm run build --prefix docs
+          mv docs/dist docs-dist
+          rm -rf docs
+          mv docs-dist docs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

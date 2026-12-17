@@ -1,0 +1,13 @@
+---
+import { resolve } from '../../reference.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const parts = (Astro.props.text ?? '').split(/\[([A-Za-z0-9_][\w.~\/-]*)\]/);
+const nodes = parts.map((part, i) => (i % 2 ? { name: part, object: resolve(part) } : part));
+---
+
+{nodes.map((node) =>
+  typeof node === 'string' ? node
+  : node.object ? <a class="obj-ref" href={base + node.object.path}><code>[{node.name}]</code></a>
+  : `[${node.name}]`
+)}
