@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Screenshots of patches, rendered by a plugdata Linux release on a virtual X11 display in Docker.
 
-  screenshot.py patch.pd                        crop to the patch contents, writes patch.webp
+  screenshot.py patch.pd                        crop to the patch contents, writes patch.webp and patch@2x.webp
   screenshot.py patch.pd --area 40,60,300,200   crop to x,y,width,height in patch coordinates
   screenshot.py patch.pd --grid                 label the patch coordinates, to pick an --area
   screenshot.py patch.pd --edit                 edit mode (grid dots, coloured iolets) instead of run mode
@@ -16,10 +16,10 @@
        {"object": "vsl", "out": "images/vsl.webp", "theme": "dark"}]
 Keys in shots.json have the same names as the options; options on the command line apply to all shots.
 Keys for json only: "settings" is merged into plugdata's settings.json, "toolchain": true makes plugdata think
-the compiler toolchain is installed, to screenshot the compile dialog, and "ignore": [x, y, w, h] is a box in image pixels
+the compiler toolchain is installed, to screenshot the compile dialog, and "ignore": [x, y, w, h] is a box in @2x image pixels
 (not counting the shadow) whose content changes on every run.
 
-Images are lossless webp with rounded corners. "frame" is "border" (the default for canvas shots), "shadow"
+Images are lossless webp with rounded corners, rendered at 2x and scaled down for the 1x version. "frame" is "border" (the default for canvas shots), "shadow"
 (the default for --window without --crop) or "none" (the default with --crop).
 
 Steps are performed in order, after the patch has started (and after switching to edit mode with --edit):
@@ -80,7 +80,7 @@ def host():
     parser.add_argument("--area", type=lambda s: [int(v) for v in s.split(",")], help="x,y,width,height")
     parser.add_argument("--theme")
     parser.add_argument("--frame", choices=["border", "shadow", "none"])
-    parser.add_argument("--scale", type=float, help="pixels per patch unit (default 2)")
+    parser.add_argument("--scale", type=float, help="pixels per patch unit of the @2x image (default 2)")
     parser.add_argument("--margin", type=int, help="space around the contents when there's no --area (default 20)")
     parser.add_argument("--size", help="plugdata window size, default 1200x800, or 1000x660 with --window")
     parser.add_argument("--wait", type=float, help="seconds the patch runs before capturing (default 1.5)")
@@ -396,6 +396,7 @@ def add_frame(image, frame, scale):
     """Rounds the corners, and draws the border of the reference page's object view, or a window shadow."""
     from PIL import Image, ImageChops, ImageFilter
 
+    image = image.crop((0, 0, image.width // 2 * 2, image.height // 2 * 2))  # so that 1x is exactly half
     corners = rounded(image.size, round(12 * scale))
     if frame == "border":
         ring = ImageChops.subtract(corners, rounded(image.size, round(12 * scale), round(scale)))
@@ -498,9 +499,13 @@ def capture(job, canvases, tmp):
     if frame == "shadow":
         pad = round(SHADOW_PAD * scale)
         noisy = [tuple(v + pad for v in box) for box in noisy]
-    same = unchanged(image, job["out"], noisy)
+    out = Path(job["out"])
+    retina = out.with_stem(out.stem + "@2x")
+    same = out.is_file() and unchanged(image, retina, noisy)
     if not same:
-        image.save(job["out"], lossless=True, exact=True, method=6)
+        small = image.resize((image.width // 2, image.height // 2), Image.LANCZOS)
+        for picture, path in ((image, retina), (small, out)):
+            picture.save(path, lossless=True, exact=True, method=6)
     print(f"{job['out']}  {image.width}x{image.height}" + ("  unchanged" if same else ""))
 
 

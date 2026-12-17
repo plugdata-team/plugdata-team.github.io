@@ -200,10 +200,6 @@ a.obj-ref:hover code {
     font-size: var(--sl-text-xs);
 }
 
-img.retina {
-    zoom: 0.5;
-}
-
 #cmd-gen {
     border: 1px solid hsl(220 14% 90%);
     border-radius: 12px;

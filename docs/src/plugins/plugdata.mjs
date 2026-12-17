@@ -4,6 +4,7 @@
 //   :icon-name:    -> plugdata UI icon from src/icons/name.svg
 //   page.md links  -> page URLs
 import { readFileSync } from 'node:fs';
+import sharp from 'sharp';
 import { resolve } from '../reference.mjs';
 
 const file = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -21,7 +22,15 @@ function icons(value) {
 }
 
 export default function plugdata({ base }) {
-  function transform(node, linked) {
+  // Screenshots are served from public/ rather than by Astro, to offer the script's own 1x and @2x files
+  async function screenshot(properties) {
+    const name = properties.src.split('/images/plugdata/')[1].replace('.webp', '');
+    const url = `${base}/images/plugdata/${name}`;
+    const { width, height } = await sharp(new URL(`../../images/plugdata/${name}.webp`, import.meta.url).pathname).metadata();
+    Object.assign(properties, { src: `${url}.webp`, srcSet: `${url}@2x.webp 2x`, width, height, loading: 'lazy', decoding: 'async' });
+  }
+
+  function transform(node, linked, images) {
     const { tagName, properties } = node;
 
     if (tagName === 'pre') {
@@ -43,8 +52,7 @@ export default function plugdata({ base }) {
       if (page) properties.href = `${base}/${page[1] === 'index' ? '' : `${page[1]}/`}${page[2] ?? ''}`;
     }
 
-    // Screenshots are taken at 2x
-    if (tagName === 'img' && properties.src?.includes('/images/plugdata/')) properties.className = ['retina'];
+    if (tagName === 'img' && properties.src?.includes('/images/plugdata/')) images.push(screenshot(properties));
 
     if (node.children) {
       // ":icon-x:" can arrive split over several text nodes
@@ -54,11 +62,15 @@ export default function plugdata({ base }) {
         else merged.push(child);
       }
       node.children = merged.flatMap((child) =>
-        child.type === 'text' ? icons(child.value) : transform(child, linked || tagName === 'a'),
+        child.type === 'text' ? icons(child.value) : transform(child, linked || tagName === 'a', images),
       );
     }
     return node;
   }
 
-  return (tree) => void transform(tree);
+  return async (tree) => {
+    const images = [];
+    transform(tree, false, images);
+    await Promise.all(images);
+  };
 }
