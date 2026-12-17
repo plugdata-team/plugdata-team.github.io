@@ -9,7 +9,7 @@
   {"patch": "../docs-testing/Arrays.md#audio-files", "out": "../docs-testing/images/screenshots/audio-file-player.png", "edit": true},
   {"patch": "../docs-testing/BuildingPlugins.md#syncing-to-the-daw", "out": "../docs-testing/images/screenshots/playhead-clock.png", "edit": true},
   {"patch": "patches/signal-and-control.pd", "out": "../docs-testing/images/screenshots/signal-and-control.png", "edit": true},
-  {"patch": "patches/hover.pd", "out": "../docs-testing/images/screenshots/connection-hover.png", "steps": ["move patch 80 120", "move patch 51 171"], "area": [20, 15, 260, 260], "edit": true},
+  {"patch": "patches/hover.pd", "out": "../docs-testing/images/screenshots/connection-hover.png", "steps": ["move patch 80 120", "move patch 51 171"], "area": [20, 15, 260, 260], "edit": true, "ignore": [278, 296, 72, 24]},
   {"patch": "patches/graph-on-parent-inside.pd", "out": "../docs-testing/images/screenshots/graph-on-parent-inside.png", "edit": true},
   {"patch": "patches/graph-on-parent.pd", "out": "../docs-testing/images/screenshots/graph-on-parent.png", "edit": true},
   {"patch": "patches/daw-midi-in.pd", "out": "../docs-testing/images/screenshots/daw-midi-in.png", "edit": true, "area": [20, 5, 240, 440]},
