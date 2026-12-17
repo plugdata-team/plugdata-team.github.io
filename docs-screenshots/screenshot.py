@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Screenshots of patches, rendered by a plugdata Linux release on a virtual X11 display in Docker.
 
-  screenshot.py patch.pd                        crop to the patch contents, writes patch.png
+  screenshot.py patch.pd                        crop to the patch contents, writes patch.webp
   screenshot.py patch.pd --area 40,60,300,200   crop to x,y,width,height in patch coordinates
   screenshot.py patch.pd --grid                 label the patch coordinates, to pick an --area
   screenshot.py patch.pd --edit                 edit mode (grid dots, coloured iolets) instead of run mode
@@ -12,12 +12,15 @@
   screenshot.py page.md#a-heading               the first patch in the code blocks under that heading
   screenshot.py --object "knob -size 60"        a single object
   screenshot.py shots.json                      many at once; paths are relative to the json file:
-      [{"patch": "osc.pd", "out": "images/osc.png", "area": [40, 60, 300, 200]},
-       {"object": "vsl", "out": "images/vsl.png", "theme": "dark"}]
+      [{"patch": "osc.pd", "out": "images/osc.webp", "area": [40, 60, 300, 200]},
+       {"object": "vsl", "out": "images/vsl.webp", "theme": "dark"}]
 Keys in shots.json have the same names as the options; options on the command line apply to all shots.
 Keys for json only: "settings" is merged into plugdata's settings.json, "toolchain": true makes plugdata think
-the compiler toolchain is installed, to screenshot the compile dialog, and "ignore": [x, y, w, h] is a box in png pixels
-whose content changes on every run.
+the compiler toolchain is installed, to screenshot the compile dialog, and "ignore": [x, y, w, h] is a box in image pixels
+(not counting the shadow) whose content changes on every run.
+
+Images are lossless webp with rounded corners. "frame" is "border" (the default for canvas shots), "shadow"
+(the default for --window without --crop) or "none" (the default with --crop).
 
 Steps are performed in order, after the patch has started (and after switching to edit mode with --edit):
   click|rightclick|doubleclick|move X Y      window coordinates, or patch coordinates: click patch X Y
@@ -28,7 +31,7 @@ Steps are performed in order, after the patch has started (and after switching t
 The mouse is moved out of the way afterwards, unless the last step is a move.
 
 Needs Docker. The first run builds the image, which downloads plugdata, and each shot takes 10 to 60 seconds.
-An existing png is only overwritten when something visibly changed: faint rendering noise, the CPU meter and the window
+An existing image is only overwritten when something visibly changed: faint rendering noise, the CPU meter and the window
 corners don't count. Scopes and running metros still differ on every run.
 """
 import argparse, functools, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile, threading, time
@@ -38,7 +41,7 @@ VERSION = "v0.9.4-test2"
 RELEASES = "https://github.com/plugdata-team/plugdata/releases/download"
 DEFAULTS = {"area": None, "theme": "light", "scale": 2, "margin": 20, "size": None, "edit": False,
             "grid": False, "window": False, "wait": 1.5, "crop": None, "steps": [], "settings": {},
-            "toolchain": False, "ignore": None}
+            "toolchain": False, "ignore": None, "frame": None}
 
 DOCKERFILE = """FROM ubuntu:24.04
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \\
@@ -76,13 +79,14 @@ def host():
     parser.add_argument("--object", help="screenshot a single object box with this text")
     parser.add_argument("--area", type=lambda s: [int(v) for v in s.split(",")], help="x,y,width,height")
     parser.add_argument("--theme")
+    parser.add_argument("--frame", choices=["border", "shadow", "none"])
     parser.add_argument("--scale", type=float, help="pixels per patch unit (default 2)")
     parser.add_argument("--margin", type=int, help="space around the contents when there's no --area (default 20)")
     parser.add_argument("--size", help="plugdata window size, default 1200x800, or 1000x660 with --window")
     parser.add_argument("--wait", type=float, help="seconds the patch runs before capturing (default 1.5)")
     parser.add_argument("--crop", type=lambda s: [int(v) for v in s.split(",")], help="x,y,width,height of the window")
     parser.add_argument("--step", dest="steps", action="append", help="mouse or keyboard action, can be repeated")
-    parser.add_argument("--only", action="append", help="only the shots with this file name (without .png)")
+    parser.add_argument("--only", action="append", help="only the shots with this file name (without .webp)")
     for flag in ("edit", "grid", "window"):
         parser.add_argument(f"--{flag}", action="store_true", default=None)
     parser.add_argument("--plugdata", default=VERSION, help=f"release tag or Linux .tar.xz (default {VERSION})")
@@ -116,7 +120,7 @@ def host():
                 parser.error(f"no such patch: {job['patch']}")
             mounts.setdefault(str(Path(job["patch"]).parent), "ro")
         name = job.get("heading") or Path(job["patch"]).stem if job.get("patch") else job["object"].split()[0].split("/")[-1]
-        out = (base / (job.get("out") or name + ".png")).resolve()
+        out = (base / (job.get("out") or name + ".webp")).resolve()
         out.parent.mkdir(parents=True, exist_ok=True)
         job["out"], mounts[str(out.parent)] = str(out), "rw"
         jobs.append(job)
@@ -133,6 +137,7 @@ def host():
 # Everything below runs inside the container
 
 SHADOW = 18  # plugdata's window shadow, which is outside the screenshots
+SHADOW_PAD = 30  # room for the shadow that add_frame draws
 audio_starts = []  # when the current plugdata began playing into the sound card
 ELEMENT = re.compile(r"^(#X (?:obj|msg|text|floatatom|symbolatom|listbox|restore)\s+)(-?\d+)(\s+)(-?\d+)")
 COORDS = re.compile(r"^(#X coords (?:\S+ ){6}[12] )(-?\d+) (-?\d+)")
@@ -377,8 +382,44 @@ def draw_grid(image, scale, left, top):
             value += step
 
 
+def rounded(size, radius, inset=0):
+    """An antialiased mask of a rounded rectangle, filling an image of this size apart from the inset."""
+    from PIL import Image, ImageDraw
+
+    mask = Image.new("L", (size[0] * 4, size[1] * 4))
+    box = (inset * 4, inset * 4, mask.width - inset * 4 - 1, mask.height - inset * 4 - 1)
+    ImageDraw.Draw(mask).rounded_rectangle(box, (radius - inset) * 4, fill=255)
+    return mask.resize(size, Image.LANCZOS)
+
+
+def add_frame(image, frame, scale):
+    """Rounds the corners, and draws the border of the reference page's object view, or a window shadow."""
+    from PIL import Image, ImageChops, ImageFilter
+
+    corners = rounded(image.size, round(12 * scale))
+    if frame == "border":
+        ring = ImageChops.subtract(corners, rounded(image.size, round(12 * scale), round(scale)))
+        image.paste((226, 228, 233), mask=ring)
+    image.putalpha(corners)
+    if frame != "shadow":
+        return image
+
+    pad = round(SHADOW_PAD * scale)
+    size = (image.width + 2 * pad, image.height + 2 * pad)
+    alpha = Image.new("L", size)
+    for offset, blur, opacity in ((6, 8, 0.25), (0, 0.75, 0.2)):  # drop shadow and a faint outline
+        layer = Image.new("L", size)
+        layer.paste(corners, (pad, pad + round(offset * scale)))
+        layer = layer.filter(ImageFilter.GaussianBlur(blur * scale)).point(lambda p: round(p * opacity))
+        alpha = ImageChops.screen(alpha, layer)
+    framed = Image.new("RGBA", size)
+    framed.putalpha(alpha)
+    framed.alpha_composite(image, (pad, pad))
+    return framed
+
+
 def unchanged(image, path, noisy):
-    """Whether the png at path already shows this image, apart from faint rendering noise and the noisy boxes."""
+    """Whether the file at path already shows this image, apart from faint rendering noise and the noisy boxes."""
     from PIL import Image, ImageChops
 
     if not Path(path).is_file():
@@ -441,15 +482,10 @@ def capture(job, canvases, tmp):
         if job["grid"]:
             draw_grid(image, scale, box[0] / scale + 1 - dx, box[1] / scale + 1 - dy)
     else:
-        from PIL import ImageDraw
-
         left, top = 0, 0
         if job["crop"]:
             left, top, w, h = job["crop"]
             image = image.crop(tuple(round(v * scale) for v in (left, top, left + w, top + h)))
-        corners = Image.new("L", image.size)
-        ImageDraw.Draw(corners).rounded_rectangle((0, 0, image.width - 1, image.height - 1), 12 * scale, fill=255)
-        image.putalpha(corners)
         if job["grid"]:
             draw_grid(image, scale, left, top)
         w, h = size
@@ -457,9 +493,14 @@ def capture(job, canvases, tmp):
         boxes += [(x, y, x + 12, y + 12) for x in (0, w - 12) for y in (0, h - 12)]
         noisy += [tuple(round((v - (left, top)[i % 2]) * scale) for i, v in enumerate(box)) for box in boxes]
 
+    frame = job["frame"] or ("border" if not job["window"] else "none" if job["crop"] else "shadow")
+    image = add_frame(image.convert("RGBA"), frame, scale)
+    if frame == "shadow":
+        pad = round(SHADOW_PAD * scale)
+        noisy = [tuple(v + pad for v in box) for box in noisy]
     same = unchanged(image, job["out"], noisy)
     if not same:
-        image.save(job["out"])
+        image.save(job["out"], lossless=True, exact=True, method=6)
     print(f"{job['out']}  {image.width}x{image.height}" + ("  unchanged" if same else ""))
 
 

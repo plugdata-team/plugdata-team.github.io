@@ -49,7 +49,7 @@ Abstractions become really useful with **arguments**. Inside an abstraction, `$1
 1. Create a new patch (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>N</kbd>), paste the patch below, and save it as `drum.pd` in the same folder as your drum sequencer.
 2. In the drum sequencer, create `[drum 42]` for a closed hi-hat, `[drum 46]` for an open hi-hat, `[drum 39]` for a clap. Connect `[count]` to one to play it on every step, or an outlet of a `[sel]` to play it on specific steps.
 
-![The inside of drum.pd](../../../images/screenshots/drum-abstraction.png)
+![The inside of drum.pd](../../../images/screenshots/drum-abstraction.webp)
 
 ```
 #X obj 30 20 inlet;
@@ -97,11 +97,11 @@ A subpatch or abstraction normally shows up as a plain box with its name. With *
 2. In the Inspector, set **Is graph** to **Yes**. A rectangle appears on the canvas: the **graph area**.
 3. Move the knobs, sliders and other interface objects you want to show into the rectangle. To change its size, drag one of its corners; to move it, hold <kbd>Shift</kbd> and drag a corner. You can also set **Graph size** and **Graph position** in the Inspector.
 
-   ![The graph area inside a subpatch](../../../images/screenshots/graph-on-parent-inside.png)
+   ![The graph area inside a subpatch](../../../images/screenshots/graph-on-parent-inside.webp)
 4. On the parent patch, the box now shows the interface objects inside the graph area. The rest of the subpatch, with all its connections, stays hidden. The box also shows the subpatch's name and arguments in its top-left corner, on top of your controls. To leave them out, set **Hide name and arguments** to **Yes**.
 
 Graph-on-parent is also a way to design the interface of a patch you want to use as a plugin: plugin mode then shows just the graph area (see [Building plugins](building-plugins.md#choosing-what-plugin-mode-shows)).
 
-![The same subpatch seen from its parent patch](../../../images/screenshots/graph-on-parent.png)
+![The same subpatch seen from its parent patch](../../../images/screenshots/graph-on-parent.webp)
 
 Next: [Arrays and audio files](arrays.md).

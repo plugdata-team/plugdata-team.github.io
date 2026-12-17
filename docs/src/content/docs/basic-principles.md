@@ -18,7 +18,7 @@ A **signal** is a continuous stream of numbers, one for every sample at the samp
 - Signal connections are drawn with stripes, control connections are solid.
 - A signal never stops: as long as DSP is on (see below), every signal object computes a new value for every sample, even when that value is 0.
 
-![Solid control connections and striped signal connections](../../../images/screenshots/signal-and-control.png)
+![Solid control connections and striped signal connections](../../../images/screenshots/signal-and-control.webp)
 
 You can connect a control outlet to most signal inlets: numbers that arrive there are converted to a signal automatically. The other way around isn't possible; to turn a signal into numbers, you need an object that measures it at the moments you choose, such as `[snapshot~]`.
 
@@ -69,11 +69,11 @@ Pd processes audio in **blocks** of 64 samples at a time. Messages are never han
 
 To place a new object, press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>1</kbd> and type its name. While you type, plugdata suggests matching objects. Click on an empty spot of the canvas to finish typing.
 
-![Suggestions while typing an object name](../../../images/screenshots/autocomplete.png)
+![Suggestions while typing an object name](../../../images/screenshots/autocomplete.webp)
 
 You can also click the :icon-add-object: **add object** button in the toolbar to pick an object from a menu.
 
-![The add object menu](../../../images/screenshots/add-object-menu.png)
+![The add object menu](../../../images/screenshots/add-object-menu.webp)
 
 To connect two objects, drag between an outlet and an inlet. To delete an object or a connection, select it and press <kbd>Backspace</kbd>.
 
@@ -108,7 +108,7 @@ Next to edit and run mode, the mode menu in the bottom bar (the :icon-chevron: a
 - :icon-presentation: **Presentation mode** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>P</kbd>) locks the patch and hides everything except the interface objects, such as knobs, sliders and keyboards. The wiring is still there, just out of sight, so you can play the patch without the clutter.
 - :icon-plugin-mode: **Plugin mode** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) goes further: it hides plugdata's own toolbars and sidebar too, and shrinks the window to just the patch's area, so the patch looks and feels like a regular plugin. [Building plugins](building-plugins.md) explains how to make the most of it.
 
-![The mode menu](../../../images/screenshots/mode-menu.png)
+![The mode menu](../../../images/screenshots/mode-menu.webp)
 :::
 
 ## Patches as text
@@ -123,7 +123,7 @@ The :icon-console: **console** in the sidebar shows messages from your patch, in
 
 To see what's going through a control connection, connect it to a `[print]` object. Every message it receives appears in the console. Give it an argument, like `[print pitch]`, to label its output when you have several. Signals can't be printed; to look at them, use a scope such as `[scope~]`.
 
-![Messages from [print] in the console](../../../images/screenshots/console.png)
+![Messages from [print] in the console](../../../images/screenshots/console.webp)
 
 :::note[Seeing what flows through a connection]
 You can also see what's going through a connection by hovering over it while the patch is running:
@@ -131,7 +131,7 @@ You can also see what's going through a connection by hovering over it while the
 - On a **control** connection, you see the last message that went through it.
 - On a **signal** connection, you see a small live view of the signal's waveform.
 
-![Hovering over a signal connection](../../../images/screenshots/connection-hover.png)
+![Hovering over a signal connection](../../../images/screenshots/connection-hover.webp)
 
 This is on by default. It costs a little CPU, so in a heavy patch you may want to turn it off with the **Debug** setting under [Overlays](interface.md#overlays). That section also lists the other information you can show on top of your patch.
 :::

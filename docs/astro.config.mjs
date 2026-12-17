@@ -1,6 +1,6 @@
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
-import { defineConfig } from 'astro/config';
+import { defineConfig, sharpImageService } from 'astro/config';
 import plugdata from './src/plugins/plugdata.mjs';
 
 const base = '/docs';
@@ -12,6 +12,8 @@ export default defineConfig({
     processor: unified({ rehypePlugins: [[plugdata, { base }]] }),
     syntaxHighlight: false,
   },
+  // Screenshots are lossless webp, the default quality would degrade them
+  image: { service: sharpImageService({ webp: { lossless: true } }) },
   vite: { server: { fs: { allow: ['..'] } } },
   integrations: [
     starlight({

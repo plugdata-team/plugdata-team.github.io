@@ -4,7 +4,7 @@ title: "Editing patches"
 
 Everything on this page happens in [edit mode](basic-principles.md#edit-mode-and-run-mode). Most actions are also in the menu that appears when you right-click an object or the canvas. All shortcuts are listed in [Keyboard shortcuts](shortcuts.md).
 
-![The right-click menu of an object](../../../images/screenshots/context-menu.png)
+![The right-click menu of an object](../../../images/screenshots/context-menu.webp)
 
 ## Creating, renaming and deleting objects
 
@@ -81,7 +81,7 @@ Select one or more connections, then:
 - **Curved Connection** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>L</kbd>, not shown in the menu) switches between a curved cord and a segmented one, made of straight lines. Drag a segment to move it, and double-click to add or remove a corner.
 - **Tidy connection** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>) routes a segmented cord around the objects in its way.
 
-![A curved connection, and one routed around an object](../../../images/screenshots/tidy-connection.png)
+![A curved connection, and one routed around an object](../../../images/screenshots/tidy-connection.webp)
 
 ## Autopatching
 

@@ -53,6 +53,10 @@ h1, h2, h3, h4 {
     letter-spacing: -0.02em;
 }
 
+.sl-markdown-content .level-h2 + .level-h3 {
+    margin-top: 1.75rem;
+}
+
 header nav a,
 .mobile-footer nav a {
     font-size: var(--sl-text-sm);

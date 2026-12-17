@@ -1,4 +1,5 @@
 import macos from "../../assets/macos.svg?url";
+import apple from "../../assets/apple.svg?url";
 import windows from "../../assets/windows.svg?url";
 import linux from "../../assets/linux.svg?url";
 
@@ -10,7 +11,7 @@ import linux from "../../assets/linux.svg?url";
         macos: { name: "macOS", icon: macos, generators: ["Xcode", "Ninja", "Unix Makefiles"] },
         windows: { name: "Windows", icon: windows, generators: ["Visual Studio", "Ninja"] },
         linux: { name: "Linux", icon: linux, generators: ["Ninja", "Unix Makefiles"] },
-        ios: { name: "iOS", icon: macos, generators: ["Xcode"] }
+        ios: { name: "iOS", icon: apple, generators: ["Xcode"] }
     };
     var all = Object.keys(systems);
     // Ticking an option sets its flag to the opposite of the CMake default.

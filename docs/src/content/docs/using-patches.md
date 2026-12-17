@@ -60,7 +60,7 @@ Right-click a patch to see information about it, show its file, open an older ve
 
 Most patches made for playing open in **plugin mode**, which hides everything except the patch's own interface, so it looks like any other plugin.
 
-![A patch in plugin mode](../../../images/screenshots/plugin-mode.png)
+![A patch in plugin mode](../../../images/screenshots/plugin-mode.webp)
 
 The bar at the top has:
 

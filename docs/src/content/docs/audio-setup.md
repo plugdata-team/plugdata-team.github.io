@@ -12,7 +12,7 @@ Objects are written in square brackets in these docs: `[notein]` is the object n
 
 Open the audio settings with the :icon-chevron: arrow next to the :icon-power: power button in the toolbar and choose **Audio Settings...**, or go to **Settings > Audio** in the main menu. There you can set:
 
-![The audio settings](../../../images/screenshots/audio-settings.png)
+![The audio settings](../../../images/screenshots/audio-settings.webp)
 
 - **Device type**: the audio driver to use, for example CoreAudio (macOS), WASAPI or ASIO (Windows), and ALSA or JACK (Linux)
 - **Output and input device**: your audio interface or built-in sound card
@@ -21,7 +21,7 @@ Open the audio settings with the :icon-chevron: arrow next to the :icon-power: p
 
 To check that sound works, turn your volume down, click **Copy** below and paste the patch on an empty canvas with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>V</kbd>. Then turn on audio processing (DSP) with the :icon-power: power button. You should hear a steady tone. [Creating your first patch](first-patch.md#a-sine-wave) explains how this patch works.
 
-![The sine wave patch](../../../images/screenshots/sine-wave.png)
+![The sine wave patch](../../../images/screenshots/sine-wave.webp)
 
 ```
 #X floatatom 50 20 5 0 0 0 - - - 0;
@@ -66,7 +66,7 @@ The plugin has no audio device settings, since the DAW sets the sample rate and 
 
 This is the simple synth from [Creating your first patch](first-patch.md#a-simple-synth), with `[notein]` in place of the on-screen keyboard. Its first two outlets send the note number and the velocity (how hard the key is pressed) of every note the track plays.
 
-![The simple synth, played by notein](../../../images/screenshots/daw-midi-in.png)
+![The simple synth, played by notein](../../../images/screenshots/daw-midi-in.webp)
 
 ```
 #X obj 50 20 notein;
@@ -98,7 +98,7 @@ This synth plays one note at a time. To play chords, use the [polyphonic synth](
 
 `[free.rev~]` is a stereo reverb. Its arguments set the decay, the damping of high frequencies, the stereo width and the wet/dry mix, each from 0 to 1.
 
-![A reverb effect patch](../../../images/screenshots/daw-fx.png)
+![A reverb effect patch](../../../images/screenshots/daw-fx.webp)
 
 ```
 #X obj 50 20 adc~;
@@ -114,7 +114,7 @@ This synth plays one note at a time. To play chords, use the [polyphonic synth](
 
 plugdata can also play other instruments in your DAW. This patch is the random melody from [Messages, math and timing](math-and-timing.md#a-random-melody). Switch to run mode and click the toggle to start it. `[makenote]` sends a note-off for every note, so notes don't hang.
 
-![The random melody patch](../../../images/screenshots/random-melody.png)
+![The random melody patch](../../../images/screenshots/random-melody.webp)
 
 ```
 #X obj 50 20 tgl 20 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1;

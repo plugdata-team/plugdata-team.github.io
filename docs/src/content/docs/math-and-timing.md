@@ -14,7 +14,7 @@ The plugin version has no GM synth. Send the notes to an instrument in your digi
 
 ## A random melody
 
-![The random melody patch](../../../images/screenshots/random-melody.png)
+![The random melody patch](../../../images/screenshots/random-melody.webp)
 
 ```
 #X obj 50 20 tgl 20 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1;
@@ -53,7 +53,7 @@ Try changing the numbers. A faster `[metro]`, a larger range for `[random]`, or 
 
 The drum sequencer counts through 16 steps, and decides on each step which drums to play. You set its tempo in beats per minute (BPM).
 
-![The drum sequencer patch](../../../images/screenshots/drum-sequencer.png)
+![The drum sequencer patch](../../../images/screenshots/drum-sequencer.webp)
 
 ```
 #X obj 50 20 tgl 20 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1;
