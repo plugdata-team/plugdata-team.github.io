@@ -15,8 +15,9 @@
       [{"patch": "osc.pd", "out": "images/osc.png", "area": [40, 60, 300, 200]},
        {"object": "vsl", "out": "images/vsl.png", "theme": "dark"}]
 Keys in shots.json have the same names as the options; options on the command line apply to all shots.
-Keys for json only: "settings" is merged into plugdata's settings.json, and "toolchain": true makes plugdata think
-the compiler toolchain is installed, to screenshot the compile dialog.
+Keys for json only: "settings" is merged into plugdata's settings.json, "toolchain": true makes plugdata think
+the compiler toolchain is installed, to screenshot the compile dialog, and "ignore": [x, y, w, h] is a box in png pixels
+whose content changes on every run.
 
 Steps are performed in order, after the patch has started (and after switching to edit mode with --edit):
   click|rightclick|doubleclick|move X Y      window coordinates, or patch coordinates: click patch X Y
@@ -27,16 +28,17 @@ Steps are performed in order, after the patch has started (and after switching t
 The mouse is moved out of the way afterwards, unless the last step is a move.
 
 Needs Docker. The first run builds the image, which downloads plugdata, and each shot takes 10 to 60 seconds.
-Static patches give identical pixels on every run; scopes, meters and running metros don't.
+An existing png is only overwritten when something visibly changed: faint rendering noise, the CPU meter and the window
+corners don't count. Scopes and running metros still differ on every run.
 """
-import argparse, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile, threading, time
+import argparse, functools, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 
 VERSION = "v0.9.4-test2"
 RELEASES = "https://github.com/plugdata-team/plugdata/releases/download"
 DEFAULTS = {"area": None, "theme": "light", "scale": 2, "margin": 20, "size": None, "edit": False,
             "grid": False, "window": False, "wait": 1.5, "crop": None, "steps": [], "settings": {},
-            "toolchain": False}
+            "toolchain": False, "ignore": None}
 
 DOCKERFILE = """FROM ubuntu:24.04
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \\
@@ -272,8 +274,9 @@ def run_plugdata(patch, job, size, origin=(0, 0)):
     try:
         with os.fdopen(read) as pipe:
             display = ":" + pipe.readline().strip()
-        # softpipe: llvmpipe draws wrong colours in the arm64 (OpenGL ES) build
-        env = {**os.environ, "DISPLAY": display, "GALLIUM_DRIVER": "softpipe"}
+        # llvmpipe draws wrong colours in the arm64 (OpenGL ES) build, softpipe is too slow to draw panels in time on x64
+        driver = "softpipe" if platform.machine() == "aarch64" else "llvmpipe"
+        env = {**os.environ, "DISPLAY": display, "GALLIUM_DRIVER": driver}
         # without a compositor, plugdata draws rectangular popups without shadows
         compositor = subprocess.Popen(["xcompmgr"], env=env, stderr=subprocess.DEVNULL)
         time.sleep(0.5)
@@ -284,13 +287,16 @@ def run_plugdata(patch, job, size, origin=(0, 0)):
         def xdotool(*args):
             return subprocess.run(["xdotool", *args], env=env, capture_output=True, text=True).stdout.split()
 
+        def screenshot():
+            return ImageGrab.grab(xdisplay=display).crop(window).convert("RGB")
+
         def grab(run_time, unlike=None, timeout=60, settle=2):
             deadline, previous, changed, appeared = time.time() + timeout, None, time.time(), None
             while True:
                 time.sleep(0.4)
                 if app.poll() is not None:
                     sys.exit(f"plugdata exited with code {app.returncode}")
-                image = ImageGrab.grab(xdisplay=display).crop(window).convert("RGB")
+                image = screenshot()
                 # Without the toolbar (live CPU meter) and status bar (hover effects)
                 bar = round(40 * job["scale"])
                 content = image.crop((0, bar, image.width, image.height - bar))
@@ -327,6 +333,12 @@ def run_plugdata(patch, job, size, origin=(0, 0)):
             if not job["steps"][-1].startswith("move "):
                 xdotool("mousemove", "100000", "100000")
             final = grab(job["wait"])[0]
+        # A text cursor blinks: of the frames over a few cycles, always take the same one
+        frames, bar = [final], round(40 * job["scale"])
+        for _ in range(8):
+            time.sleep(0.25)
+            frames.append(screenshot())
+        final = min(frames, key=lambda frame: frame.crop((0, bar, frame.width, frame.height)).tobytes())
         return (image if job["edit"] else final), final
     finally:
         for process in (app, compositor, xvfb):
@@ -365,6 +377,21 @@ def draw_grid(image, scale, left, top):
             value += step
 
 
+def unchanged(image, path, noisy):
+    """Whether the png at path already shows this image, apart from faint rendering noise and the noisy boxes."""
+    from PIL import Image, ImageChops
+
+    if not Path(path).is_file():
+        return False
+    old = Image.open(path)
+    if (old.mode, old.size) != (image.mode, image.size):
+        return False
+    difference = ImageChops.difference(old, image)
+    for box in noisy:
+        difference.paste(0, box)
+    return sum(functools.reduce(ImageChops.lighter, difference.split()).histogram()[6:]) <= 8
+
+
 def capture(job, canvases, tmp):
     from PIL import Image, ImageChops
 
@@ -390,6 +417,8 @@ def capture(job, canvases, tmp):
     finally:
         shutil.rmtree(toolchain, ignore_errors=True)
 
+    x, y, w, h = job["ignore"] or (0, 0, 0, 0)
+    noisy = [(x, y, x + w, y + h)]
     if not job["window"]:
         view = canvases[scale, tuple(size)]
         plain, image = plain.crop(view), image.crop(view)
@@ -423,9 +452,15 @@ def capture(job, canvases, tmp):
         image.putalpha(corners)
         if job["grid"]:
             draw_grid(image, scale, left, top)
+        w, h = size
+        boxes = [(w - 390, 0, w - 340, 40)]  # CPU meter
+        boxes += [(x, y, x + 12, y + 12) for x in (0, w - 12) for y in (0, h - 12)]
+        noisy += [tuple(round((v - (left, top)[i % 2]) * scale) for i, v in enumerate(box)) for box in boxes]
 
-    image.save(job["out"])
-    print(f"{job['out']}  {image.width}x{image.height}")
+    same = unchanged(image, job["out"], noisy)
+    if not same:
+        image.save(job["out"])
+    print(f"{job['out']}  {image.width}x{image.height}" + ("  unchanged" if same else ""))
 
 
 def audio_clock(tmp):
