@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: docs-starlight
+          ref: v0.9.4-release
           path: .preview
       - uses: actions/setup-node@v4
         with:
