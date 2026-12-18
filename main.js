@@ -23,7 +23,7 @@ function spawnPatchCarousel() {
   }
 
   function itemHref(title) {
-    return 'store.html#item/' + encodeURIComponent(title);
+    return '/store#item/' + encodeURIComponent(title);
   }
 
   function thumbUrl(name) {
@@ -254,9 +254,9 @@ function spawnPatchCarousel() {
       var labelEl = cta.querySelector('[data-os-label]');
       if (labelEl) labelEl.textContent = os.label;
       if (os.id !== 'unknown') {
-        cta.setAttribute('href', 'download.html#' + os.id);
+        cta.setAttribute('href', '/download#' + os.id);
       } else {
-        cta.setAttribute('href', 'download.html');
+        cta.setAttribute('href', '/download');
       }
     }
 
@@ -292,8 +292,7 @@ function spawnPatchCarousel() {
 
   // ---------- Active nav highlighting ----------
   function setupActiveNav() {
-    var path = window.location.pathname.split('/').pop() || 'index.html';
-    if (path === '') path = 'index.html';
+    var path = window.location.pathname.replace(/(index)?(\.html)?$/, '') || '/';
     document.querySelectorAll('[data-nav-link]').forEach(function (a) {
       var href = a.getAttribute('href');
       if (href === path) a.classList.add('active');

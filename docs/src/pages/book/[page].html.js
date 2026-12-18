@@ -1,3 +1,5 @@
+import { redirectPage } from '../../redirect-page.mjs';
+
 // Redirects from the pages of the previous documentation
 const pages = {
   index: '/',
@@ -13,5 +15,5 @@ export const getStaticPaths = () => Object.entries(pages).map(([page, to]) => ({
 
 export function GET({ props }) {
   const url = import.meta.env.BASE_URL.replace(/\/$/, '') + props.to;
-  return new Response(`<!doctype html>\n<meta charset="UTF-8">\n<meta http-equiv="refresh" content="0; url=${url}">\n<a href="${url}">Moved</a>\n`);
+  return new Response(redirectPage(url));
 }

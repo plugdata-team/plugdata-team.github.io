@@ -6,20 +6,20 @@
   <title>Redirecting to store item - plugdata</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="assets/plugdata-logo.png" type="image/png" />
-  <link rel="canonical" href="store.html" />
+  <link rel="canonical" href="/store" />
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
       const target = id
-        ? 'store.html#item/' + encodeURIComponent(id)
-        : 'store.html';
+        ? '/store#item/' + encodeURIComponent(id)
+        : '/store';
 
       window.location.replace(target);
     }());
   </script>
 </head>
 <body>
-  <p>Redirecting to <a href="store.html">the plugdata store</a>...</p>
+  <p>Redirecting to <a href="/store">the plugdata store</a>...</p>
 </body>
 </html>

@@ -42,16 +42,18 @@ jobs:
         run: |
           npm ci --prefix docs
           npm run build --prefix docs
-          mv docs/dist docs-dist
-          rm -rf docs
-          mv docs-dist docs
+      - name: Assemble site and URL redirects
+        run: |
+          mkdir -p _site
+          cp -R CNAME *.html *.js *.css store.json assets thumbnails _site/
+          mv docs/dist _site/documentation
+          node docs/scripts/pages-aliases.mjs _site
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: "."
+          path: "_site"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -3,7 +3,7 @@ import starlight from '@astrojs/starlight';
 import { defineConfig, sharpImageService } from 'astro/config';
 import plugdata from './src/plugins/plugdata.mjs';
 
-const base = process.env.DOCS_BASE ?? '/docs';
+const base = process.env.DOCS_BASE ?? '/documentation';
 
 export default defineConfig({
   site: 'https://plugdata.org',
