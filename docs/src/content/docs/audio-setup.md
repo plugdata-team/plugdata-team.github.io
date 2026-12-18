@@ -180,6 +180,17 @@ How to get the MIDI from plugdata to another instrument differs per DAW.
 
 ![The wrapper settings of an instrument in FL Studio, with the MIDI input port set to 1](../../../images/daw/fl-midiout2.webp)
 
+#### Gig Performer
+
+![Gig Performer's plugin finder filtered to show plugdata instruments and effects](../../../images/daw/gig-performer-insert.webp)
+
+1. In **Wiring** view, press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>P</kbd> to open the plugin finder.
+2. Type **plugdata** in the filter. Select **plugdata** for an instrument or **plugdata-fx** for an effect, then click **Insert**.
+3. Use the blue ports for audio. Connect the plugin's outputs to the channels you want on **Audio Out**. For an effect, connect **Audio In** to the plugin's inputs.
+4. Use the orange ports if your patch receives or sends MIDI. Connect **MIDI In** to the plugin's MIDI input to play it. To send notes from the patch, connect its MIDI output to another instrument's MIDI input or to **MIDI Out**.
+
+![Gig Performer's Wiring view with Audio In and MIDI In connected to plugdata-fx, and two audio outputs connected to Audio Out](../../../images/daw/gig-performer-wiring.webp)
+
 #### Studio One
 
 ![Studio One with a second instrument track whose input is set to plugdata](../../../images/daw/one-midiout.webp)

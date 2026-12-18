@@ -26,7 +26,7 @@ There's also a Homebrew cask, maintained by the community, which may be out of d
 
 ### Linux
 
-Download the `.tar.xz` archive for your distribution and processor (x64 or aarch64). For a Raspberry Pi, use the Debian aarch64 build, or the Raspberry Pi OS build from the [nightly builds](#nightly-builds). After unpacking it:
+Download the `.tar.xz` archive for your distribution and processor (x64 or aarch64). For 64-bit Raspberry Pi OS, choose the Raspberry Pi OS aarch64 build. After unpacking it:
 
 - run the app from the `Standalone` folder
 - copy everything in the `VST3`, `LV2` and `CLAP` folders to `~/.vst3`, `~/.lv2` and `~/.clap`. Don't leave out the `plugdata-resources.bin` file in the `CLAP` folder: the CLAP plugins need it.
