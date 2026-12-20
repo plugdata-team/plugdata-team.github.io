@@ -1,0 +1,4 @@
+#N canvas 0 0 450 300 12;
+#X obj 40 30 osc~ 110;
+#X obj 40 130 *~ 3;
+#X connect 0 0 1 0;
