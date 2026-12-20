@@ -1,0 +1,29 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+---
+
+<Default><slot /></Default>
+
+<!-- Inline, so the keys are swapped before the page is first painted -->
+<script is:inline>
+  {
+    // iPads can report a Mac platform. They use Command but have different tab shortcuts.
+    const mac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2;
+    const usesCommand = /Mac|iPad|iPhone|iPod/.test(navigator.platform);
+    const names = { Cmd: '⌘', Ctrl: '⌃', Alt: '⌥', Shift: '⇧', Enter: 'Return', Backspace: 'Delete' };
+    document.documentElement.classList.toggle('mac', mac);
+    for (const key of document.querySelectorAll('.sl-markdown-content kbd')) {
+      const name = key.textContent;
+      if (name === 'Cmd' && key.nextSibling?.textContent === '/') {
+        key.nextSibling.remove();
+        (usesCommand ? key.nextElementSibling : key).remove();
+      }
+      if (mac && names[name]) key.textContent = names[name];
+    }
+  }
+</script>
+
+<script>
+  import '../../../code-box.js';
+  import '../command-generator.js';
+</script>
