@@ -4,58 +4,72 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>plugdata — A visual programming environment for audio</title>
-  <meta name="description" content="plugdata is a free, open-source visual audio programming environment. A modern fork of Pure Data with VST3, AU, CLAP & LV2 plugin export, ELSE & Cyclone libraries, and Daisy hardware support." />
-  <meta name="author" content="plugdata" />
+  <meta name="description" content="plugdata is a free, open-source visual programming environment for audio, based on Pure Data. It runs as a standalone app and as a VST3, AU, CLAP or LV2 plugin." />
   <link rel="icon" href="assets/plugdata-logo.png" type="image/png" />
   <meta property="og:title" content="plugdata — A visual programming environment for audio" />
-  <meta property="og:description" content="Free, open-source visual audio patching. A modern fork of Pure Data with VST3, AU, CLAP & LV2 plugin export." />
+  <meta property="og:description" content="A free, open-source visual programming environment for audio, based on Pure Data. Runs standalone or as a VST3, AU, CLAP or LV2 plugin." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugdata.org/" />
+  <meta property="og:image" content="https://plugdata.org/assets/app.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Sizes and colours from plugdata's light theme */
+    .patch { position: relative; height: 413px; border: 1px solid hsl(var(--border)); border-radius: .75rem; background: #fafafa; overflow: hidden; }
+    .patch-canvas { position: absolute; left: max(0px, 50% - 183px); width: 366px; height: 413px; transform-origin: 0 0; color: #4d4d4d; font-size: 12.4px; font-feature-settings: normal; }
+    .patch-canvas::before { content: ""; position: absolute; inset: 0 -1000px; background: radial-gradient(circle, #b6b6b6 .75px, transparent 1.25px) -14.5px -7.5px / 25px 25px; }
+    .patch .cables { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: #b3b3b3; stroke-width: 2; stroke-linecap: round; }
+    .patch .shadow { stroke: rgb(235 235 235 / .24); stroke-width: 4.4; stroke-linecap: butt; }
+    .patch .dash { stroke: #5d5d5d; stroke-dasharray: 3.65 7.6; stroke-dashoffset: -3.8; }
+    .patch .obj { position: absolute; height: 20px; padding: 0 7px 0 6px; line-height: 20px; white-space: nowrap; background: #fafafa; border-radius: 2.75px; box-shadow: inset 0 0 0 1px #b7b7b7; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .patch i { position: absolute; width: 9px; height: 9px; margin: -4.5px; border: 1px solid #b7b7b7; border-radius: 50%; background: #007aff; }
+    .patch i.signal { background: #ff8500; }
+    .patch .inlet { top: .5px; clip-path: inset(4px 0 0); }
+    .patch .outlet { top: calc(100% - .5px); clip-path: inset(0 0 4px); }
+    .patch .obj:hover i { clip-path: none; }
+    .patch i:hover { width: 11px; height: 11px; margin: -5.5px; }
+    .patch small { position: absolute; left: calc(100% + 8px); top: 3px; font-size: inherit; color: #373737; }
+    .patch .tgl { width: 26px; height: 26px; padding: 0; background: #e4e4e4; }
+    .patch .tgl svg { stroke: #c6c6c6; stroke-width: 2; }
+    .patch .tgl.on svg { stroke: #4d4d4d; }
+    .patch .scope { width: 201px; height: 101px; padding: 0; background: #e4e4e4; }
+    .patch canvas { display: block; width: 201px; height: 101px; }
+
+    .iphone { width: 100%; height: auto; padding: 1.5%; border-radius: 8% / 17%; background: #000; box-shadow: 0 24px 48px -24px hsl(220 18% 14% / .4); }
+  </style>
 </head>
 <body>
 
-<!-- ===== Header ===== -->
 <header class="site-header">
   <div class="container">
     <div class="bar">
-      <a href="index.html" class="brand">
-        <img src="assets/plugdata-logo.png" alt="" />
-        <span>plugdata</span>
-      </a>
+      <a href="/" class="brand"><img src="assets/plugdata-logo.png" alt="" />plugdata</a>
       <nav class="nav" aria-label="Primary">
-        <a href="index.html" data-nav-link>Home</a>
-        <a href="about.html" data-nav-link>About</a>
-        <a href="download.html" data-nav-link>Download</a>
-        <a href="documentation.html" data-nav-link>Documentation</a>
-        <a href="support.html" data-nav-link>Support</a>
-        <a href="store.html" data-nav-link>Store</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/download">Download</a>
+        <a href="/documentation/">Documentation</a>
+        <a href="/support">Support</a>
+        <a href="/store">Store</a>
       </nav>
       <div class="icon-links">
-        <a class="icon-btn" href="https://github.com/plugdata-team/plugdata" target="_blank" rel="noreferrer" aria-label="GitHub">
-          <svg width="16" height="16" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="#1B1F23"/>
-        </svg>
-        </a>
-        <a class="icon-btn" href="https://discord.gg/eT2RxdF9Nq" target="_blank" rel="noreferrer" aria-label="Discord">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33A18 18 0 0 0 14.9 4l-.2.42a16.6 16.6 0 0 0-4.9 0L9.6 4a18 18 0 0 0-4.37 1.33C2.5 9.32 1.76 13.2 2.13 17a18.5 18.5 0 0 0 5.6 2.83l.45-.62a13 13 0 0 1-2.13-1.03l.52-.41a13 13 0 0 0 11.16 0l.52.41c-.66.4-1.38.74-2.13 1.03l.45.62A18.5 18.5 0 0 0 21.87 17c.46-4.55-.74-8.4-2.6-11.67zM9.34 14.6a1.78 1.78 0 0 1-1.66-1.86 1.7 1.7 0 1 1 3.32 0c0 1.03-.74 1.86-1.66 1.86zm5.32 0a1.78 1.78 0 0 1-1.66-1.86 1.7 1.7 0 1 1 3.32 0c0 1.03-.74 1.86-1.66 1.86z"/></svg>
-        </a>
+        <a class="icon-btn" href="https://github.com/plugdata-team/plugdata" target="_blank" rel="noreferrer" aria-label="GitHub"><svg fill="currentColor" width="16" height="16"><use href="assets/icons.svg#github"/></svg></a>
+        <a class="icon-btn" href="https://discord.gg/eT2RxdF9Nq" target="_blank" rel="noreferrer" aria-label="Discord"><svg fill="currentColor" width="20" height="20"><use href="assets/icons.svg#discord"/></svg></a>
+        <a class="btn btn-primary sm" href="/download">Download</a>
       </div>
-      <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+      <button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false"><svg width="20" height="20"><use href="assets/icons.svg#menu"/></svg></button>
     </div>
-    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile">
-      <a href="index.html" data-nav-link>Home</a>
-      <a href="about.html" data-nav-link>About</a>
-      <a href="download.html" data-nav-link>Download</a>
-      <a href="documentation.html" data-nav-link>Documentation</a>
-      <a href="support.html" data-nav-link>Support</a>
-      <a href="store.html" data-nav-link>Store</a>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/download">Download</a>
+      <a href="/documentation/">Documentation</a>
+      <a href="/support">Support</a>
+      <a href="/store">Store</a>
       <div class="row">
         <a class="btn btn-outline sm" href="https://github.com/plugdata-team/plugdata" target="_blank" rel="noreferrer">GitHub</a>
         <a class="btn btn-outline sm" href="https://discord.gg/eT2RxdF9Nq" target="_blank" rel="noreferrer">Discord</a>
@@ -71,20 +85,20 @@
   <div class="dot-grid-fade"></div>
   <div class="container">
     <div class="inner">
-      <div class="logo"><img src="assets/plugdata-logo.png" alt="plugdata" width="92" height="92" /></div>
-      <h1 class="text-balance">A visual programming environment for audio.</h1>
-      <p class="sub">plugdata is a free, open-source patching environment based on Pure Data. Reimagined with a modern interface, DAW plugin version, code export and a curated set of objects.</p>
+      <div class="logo"><img src="assets/plugdata-logo.png" alt="plugdata" width="72" height="72" /></div>
+      <h1 class="text-balance">A visual programming environment for audio</h1>
+      <p class="sub">plugdata is a free, open-source patching environment based on Pure Data, with a modern interface and a large library of objects. Use it on its own, or as a plugin in your DAW.</p>
       <div class="ctas">
-        <a class="btn btn-primary lg" href="download.html" data-os-cta>
-        <span>Download for <span data-os-label>your platform</span></span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <a class="btn btn-primary lg" href="/download">
+          <span>Download for <span id="os-name">your platform</span></span>
+          <svg class="icon"><use href="assets/icons.svg#arrow"/></svg>
         </a>
         <a class="btn btn-outline lg" href="https://github.com/plugdata-team/plugdata" target="_blank" rel="noreferrer">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.84.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.91.68 1.84v2.72c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <svg class="icon" fill="currentColor"><use href="assets/icons.svg#github"/></svg>
           View on GitHub
         </a>
       </div>
-      <p class="fine">Free &amp; open source · GPL-3.0 · No account required</p>
+      <p class="fine">Free &amp; open source · No account required</p>
       <div class="badges">
         <span class="badge">macOS</span>
         <span class="badge">Windows</span>
@@ -100,11 +114,11 @@
       </div>
     </div>
   </div>
-  <div class="section__showcase">
-  <img class="bg" src="./assets/app.png" alt="plugdata app">
-  <div class="gif-container">
-    <img src="./assets/oscope.gif" alt="GIF Overlay">
-  </div>
+  <div class="showcase">
+    <img class="app" src="assets/app.webp" alt="The plugdata window, with a synthesizer patch and the console" width="2188" height="1464" />
+    <video width="1552" height="1188" autoplay muted loop playsinline aria-hidden="true">
+      <source src="assets/app.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+    </video>
   </div>
 </section>
 
@@ -114,37 +128,37 @@
   <div class="container">
     <div class="split">
       <div>
-        <h2 style="font-size: clamp(1.875rem, 2vw + 1rem, 2.25rem);">Build with blocks, not code.</h2>
+        <h2>Programming with objects and cables</h2>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 1.25rem; color: hsl(var(--muted-foreground)); line-height: 1.7;">
-        <p>plugdata lets you create and manipulate audio systems using visual elements rather than writing code. Think of it as building with virtual blocks: drop them onto a canvas, connect them with cables, and hear the result instantly.</p>
-        <p>It's a friendly, intuitive way to experiment with sound and programming, whether you're designing a synth, prototyping an effect, or teaching the fundamentals of digital audio.</p>
+      <div class="prose">
+        <p>In plugdata, you build a program by placing objects on a canvas and connecting them with cables. Each object does one small job, like generating a sine wave, adding two numbers or receiving a MIDI note. The patch keeps running while you edit it, so you hear every change right away.</p>
+        <p>People use it to build synthesizers and effects, to make generative music, and to learn or teach how digital audio works.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Object wall ===== -->
+<!-- ===== Included libraries ===== -->
 <section class="section">
   <div class="container">
-    <div class="section-head">
-      <h2>Batteries included: ELSE, Cyclone and Gem in the box.</h2>
-      <p>plugdata ships with the ELSE library for high-level abstractions on top of Pure Data, and the Cyclone library so Max users feel right at home.</p>
-    </div>
-    <div class="object-wall">
-      <div class="inner dot-grid">
-        <div class="wrap" id="object-wall"></div>
+    <div class="split">
+      <div>
+        <h2>ELSE, cyclone and Gem come included</h2>
+        <p class="prose">On top of Pure Data's own objects, plugdata comes with ELSE, a large general-purpose library for synthesis, effects, sequencing and everyday patching; cyclone, with Pd versions of many Max objects; and Gem, for graphics and video on the desktop. In total that's more than 1,700 objects, all listed in the <a href="/documentation/reference/">object reference</a>.</p>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="https://github.com/porres/pd-else/">About ELSE
+            <svg class="icon"><use href="assets/icons.svg#arrow"/></svg>
+          </a>
+          <a class="btn btn-outline" href="https://github.com/porres/pd-cyclone/">About cyclone
+            <svg class="icon"><use href="assets/icons.svg#arrow"/></svg>
+          </a>
+        </div>
       </div>
-      <div class="fade-top"></div>
-      <div class="fade-bottom"></div>
+      <div>
+        <div class="patch" id="patch"></div>
+        <p class="code-caption">A small patch that mixes Pd's own objects with ELSE and cyclone, recreated for the browser. Click the toggle to hear it, and drag the objects around.</p>
+      </div>
     </div>
-    <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; font-size: 0.875rem; flex-wrap: wrap;">
-        <a class="btn btn-outline" href="https://github.com/porres/pd-else/">About ELSE
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-outline" href="https://github.com/porres/pd-cyclone/">About Cyclone
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
   </div>
 </section>
 
@@ -152,63 +166,59 @@
 <section class="section" style="background: hsl(var(--secondary) / 0.4);">
   <div class="container">
     <div class="section-head">
-      <h2>Standalone app, plugin in your DAW, or embedded hardware.</h2>
-      <p>With Heavy/hvcc integration, full plugin support, and cross-platform builds, your patches are going places.</p>
+      <h2>Standalone app, plugin in your DAW, or embedded hardware</h2>
+      <p>A patch you make in the app also opens in the plugin and on an iPad. With the Heavy compiler, you can turn it into code that runs without plugdata.</p>
     </div>
     <div class="tile-grid cols-4">
       <div class="tile">
-        <p class="mono" style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">target / standalone</p>
-        <h3>A native desktop app</h3>
-        <p>Open plugdata, create a patch, and run it as a regular desktop application on macOS, Windows, Linux.</p>
+        <h3>A desktop app</h3>
+        <p>Run plugdata as a regular application on macOS, Windows and Linux, connected directly to your audio and MIDI devices.</p>
       </div>
       <div class="tile">
-        <p class="mono" style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">target / mobile</p>
         <h3>An iOS app</h3>
-        <p>plugdata is available as a native iOS app for iPad or iPhone, directly in the App Store</p>
+        <p>plugdata for iPad and iPhone is available in the App Store. It also works as an AUv3 plugin inside other music apps.</p>
       </div>
       <div class="tile">
-        <p class="mono" style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">target / plugin</p>
-        <h3>Drop it into your DAW</h3>
-        <p>Load the same patch as a VST3, AU, CLAP or LV2 plugin. Mix it with other plugins and automate it with MIDI like any other instrument.</p>
+        <h3>A plugin in your DAW</h3>
+        <p>Load plugdata as a VST3, AU, CLAP or LV2 instrument or effect, and open your patches inside it. Patches can receive MIDI, follow the DAW's tempo and have their own automation parameters.</p>
       </div>
       <div class="tile">
-        <p class="mono" style="font-size: 0.75rem; color: hsl(var(--muted-foreground));">target / hardware</p>
-        <h3>Compile to embedded</h3>
-        <p>Use the built-in Heavy/hvcc toolchain to export C/C++ code, flash it to an Electro-Smith Daisy, or export real audio plugins.</p>
+        <h3>Compiled code and hardware</h3>
+        <p>The Heavy compiler turns a patch into C++ code, a plugin of its own, or firmware for boards like the Electro-Smith Daisy. It supports a subset of Pd's objects.</p>
       </div>
     </div>
-    <div style="margin-top: 2rem;">
-      <a class="btn btn-outline" href="documentation.html">Read the documentation
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <div class="btn-row">
+      <a class="btn btn-outline" href="/documentation/">Read the documentation
+        <svg class="icon"><use href="assets/icons.svg#arrow"/></svg>
       </a>
       <a class="btn btn-outline" href="https://wasted-audio.github.io/hvcc">About the Heavy compiler
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <svg class="icon"><use href="assets/icons.svg#arrow"/></svg>
       </a>
     </div>
   </div>
 </section>
 
-<!-- Featured carousel (revealed by JS when highlights exist) -->
-<section class="section" data-carousel-section hidden>
+<!-- ===== Featured patches, shown by store.js ===== -->
+<section class="section" hidden>
   <div class="container">
     <div class="section-head">
         <h2>Community-made patches</h2>
     </div>
-    <div class="carousel" data-carousel>
+    <div class="carousel">
       <div class="carousel-viewport">
-        <div class="carousel-track" data-carousel-track></div>
+        <div class="carousel-track"></div>
       </div>
-      <button type="button" class="carousel-btn prev" data-carousel-prev aria-label="Previous slide">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <button type="button" class="carousel-btn prev" aria-label="Previous slide">
+        <svg width="20" height="20"><use href="assets/icons.svg#left"/></svg>
       </button>
-      <button type="button" class="carousel-btn next" data-carousel-next aria-label="Next slide">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      <button type="button" class="carousel-btn next" aria-label="Next slide">
+        <svg width="20" height="20"><use href="assets/icons.svg#right"/></svg>
       </button>
-      <div class="carousel-dots" data-carousel-dots></div>
+      <div class="carousel-dots"></div>
     </div>
-    <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; font-size: 0.875rem; flex-wrap: wrap;">
-        <a class="btn btn-outline" href="store.html">Find more in the store
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <div class="btn-row">
+        <a class="btn btn-outline" href="/store">Find more in the store
+            <svg class="icon"><use href="assets/icons.svg#arrow"/></svg>
         </a>
     </div>
   </div>
@@ -218,18 +228,18 @@
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <h2>A tool for classrooms and stages alike.</h2>
+      <h2>For teaching and for making music</h2>
     </div>
     <div class="tile-grid cols-2">
       <div class="tile">
         <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7l10-4 10 4-10 4-10-4zM6 9v6c0 1.66 2.69 3 6 3s6-1.34 6-3V9"/></svg></div>
-        <h3 style="font-size: 1.25rem;">plugdata for education</h3>
-        <p>From high schools to universities, plugdata has found its place in classrooms and workshops, providing a simple yet powerful environment to learn the fundamentals of programming and explore the depths of audio creation.</p>
+        <h3>plugdata for education</h3>
+        <p>plugdata is used in schools, universities and workshops to teach programming, synthesis and signal processing. It's free, so students can install it on their own computers, and what they learn also applies to Pure Data.</p>
       </div>
       <div class="tile">
         <div class="icon-box accent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div>
-        <h3 style="font-size: 1.25rem;">plugdata for artists</h3>
-        <p>For artists pushing the boundaries of sonic expression, plugdata offers limitless possibilities. Craft unique soundscapes, experiment with synthesis, or weave it into your live effects chain. Bring your artistic vision to life.</p>
+        <h3>plugdata for artists</h3>
+        <p>Build your own instruments and effects, and use them on stage or in the studio, standalone or next to your other plugins. If you'd rather not patch yourself, the <a href="/store">store</a> has instruments and effects made by other users.</p>
       </div>
     </div>
   </div>
@@ -240,13 +250,13 @@
   <div class="container">
     <div class="split">
       <div>
-        <h2>Built directly on pd-vanilla.</h2>
-        <p style="margin-top: 1.25rem; color: hsl(var(--muted-foreground)); line-height: 1.7; max-width: 32rem;">plugdata is based directly on pd-vanilla, with minimal modifications to the original source. Your Pure Data patches open in plugdata, and your plugdata patches open in Pure Data, and your skills carry over either way.</p>
+        <h2>Compatible with Pure Data</h2>
+        <p class="prose">plugdata runs your patches on the engine of Pure Data itself (&ldquo;Pd vanilla&rdquo;), with minimal changes to its source. Pd patches open in plugdata, and plugdata patches open in Pd.</p>
         <ul class="check-list">
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L20 6"/></svg> Reads and writes the standard .pd patch format</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L20 6"/></svg> Same runtime behaviour as upstream Pure Data</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L20 6"/></svg> Everything you learn here transfers to vanilla Pd</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L20 6"/></svg> All plugdata's objects are available in vanilla Pd through the ELSE, Cyclone and Gem externals</li>
+          <li><svg class="check" width="18" height="18"><use href="assets/icons.svg#check"/></svg> Reads and writes the standard .pd patch format</li>
+          <li><svg class="check" width="18" height="18"><use href="assets/icons.svg#check"/></svg> Patches sound the same in both, because they run on the same engine</li>
+          <li><svg class="check" width="18" height="18"><use href="assets/icons.svg#check"/></svg> What you learn in plugdata applies to Pd, and the other way around</li>
+          <li><svg class="check" width="18" height="18"><use href="assets/icons.svg#check"/></svg> <span>ELSE, cyclone and Gem can be installed in Pd too. Only a few objects for DAW integration, such as <code class="mono">[param]</code>, are specific to plugdata</span></li>
         </ul>
       </div>
       <div>
@@ -266,12 +276,31 @@
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <h2>What we care about.</h2>
+      <h2>What we care about</h2>
     </div>
     <div class="tile-grid cols-3">
-      <div class="tile"><h3>Free and open</h3><p>Released under the GPL-3.0. No accounts, no telemetry, no lock-in.</p></div>
-      <div class="tile"><h3>Welcoming to everyone </h3><p>Learn using built-in documentation and tooltips. Better accesibility through theming options and clear visual feedback. Protect your ears with the safety limiter. A welcoming community. </p></div>
-      <div class="tile"><h3>Compatible</h3><p> Everything you learn about plugdata or pure-data transfers over. </p></div>
+      <div class="tile"><h3>Free and open</h3><p>plugdata is free and open source, and will stay that way. You don't need an account, and the app collects no data.</p></div>
+      <div class="tile"><h3>Easy to get into</h3><p>Help files, tooltips and an object browser are built in. Themes and clear visual feedback make patches easier to read, and a limiter on the output protects your ears.</p></div>
+      <div class="tile"><h3>The same everywhere</h3><p>The same interface and the same patches on every platform, whether you run plugdata on its own or inside a DAW.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== iOS ===== -->
+<section class="section">
+  <div class="container">
+    <div class="split" style="align-items: center;">
+      <div>
+        <h2 class="text-balance">plugdata on iPad and iPhone</h2>
+        <p class="prose text-balance">Take plugdata with you. Build an instrument on the touch screen, then play it with your fingers.</p>
+        <div class="btn-row">
+          <a class="appstore-btn" href="https://apps.apple.com/us/app/plugdata/id6473122351" target="_blank" rel="noreferrer">
+            <svg width="32" height="32" fill="currentColor"><use href="assets/icons.svg#apple"/></svg>
+            <span><small>Download on the</small> App Store</span>
+          </a>
+        </div>
+      </div>
+      <img class="iphone" src="assets/iphone.webp" alt="A step sequencer patch in plugin mode on an iPhone" width="2622" height="1206" loading="lazy" />
     </div>
   </div>
 </section>
@@ -280,39 +309,55 @@
 <section class="section">
   <div class="container">
     <div class="section-head center">
-      <h2>Built in the open. By patchers, for patchers.</h2>
+      <h2>Developed in the open</h2>
+      <p>Bug reports, ideas and pull requests are welcome on GitHub. On Discord, you can ask questions and share what you've made.</p>
     </div>
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
+    <div class="btn-row" style="justify-content: center;">
       <a class="btn btn-outline" href="https://github.com/plugdata-team/plugdata" target="_blank" rel="noreferrer">★ Star on GitHub</a>
       <a class="btn btn-outline" href="https://discord.gg/eT2RxdF9Nq" target="_blank" rel="noreferrer">Join Discord</a>
     </div>
   </div>
 </section>
 
+<!-- ===== Download ===== -->
+<section class="section" style="background: hsl(var(--secondary) / 0.4);">
+  <div class="container">
+    <div class="section-head center">
+      <h2>Get plugdata</h2>
+      <p>Free for macOS, Windows, Linux and iOS.</p>
+    </div>
+    <div class="btn-row" style="justify-content: center;">
+      <a class="btn btn-primary lg" href="/download">Download plugdata
+        <svg class="icon"><use href="assets/icons.svg#arrow"/></svg>
+      </a>
+      <a class="btn btn-outline lg" href="/documentation/">Read the documentation</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<!-- ===== Footer ===== -->
 <footer class="site-footer">
   <div class="container">
     <div class="top">
       <div>
-        <a href="index.html" class="brand"><img src="assets/plugdata-logo.png" alt="" width="28" height="28" /><span>plugdata</span></a>
+        <a href="/" class="brand"><img src="assets/plugdata-logo.png" alt="" />plugdata</a>
         <p class="blurb">A free, open-source visual programming environment for audio.</p>
       </div>
       <div>
         <h4>Project</h4>
         <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="documentation.html">Documentation</a></li>
-          <li><a href="reference.html">Reference</a></li>
-          <li><a href="support.html">Support</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/documentation/">Documentation</a></li>
+          <li><a href="/documentation/reference/">Reference</a></li>
+          <li><a href="/support">Support</a></li>
         </ul>
       </div>
       <div>
         <h4>Get plugdata</h4>
         <ul>
-          <li><a href="download.html">Download</a></li>
-          <li><a href="store.html">Store</a></li>
+          <li><a href="/download">Download</a></li>
+          <li><a href="/store">Store</a></li>
           <li><a href="https://github.com/plugdata-team/plugdata/releases" target="_blank" rel="noreferrer">Releases</a></li>
         </ul>
       </div>
@@ -326,44 +371,196 @@
       </div>
     </div>
     <div class="bottom">
-      <p class="copy">© <span data-year>2025</span> plugdata. Released under the GPL-3.0 license. Based on Pure Data by Miller Puckette.</p>
+      <p class="copy">© <span data-year>2026</span> plugdata. <a href="https://github.com/plugdata-team/plugdata#licensing">Licensing information</a>. Based on Pure Data by Miller Puckette.</p>
       <div class="socials">
-        <a href="https://github.com/plugdata-team/plugdata" target="_blank" rel="noreferrer" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="#1B1F23"/>
-        </svg></a>
-        <a href="https://discord.gg/eT2RxdF9Nq" target="_blank" rel="noreferrer" aria-label="Discord"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33A18 18 0 0 0 14.9 4l-.2.42a16.6 16.6 0 0 0-4.9 0L9.6 4a18 18 0 0 0-4.37 1.33C2.5 9.32 1.76 13.2 2.13 17a18.5 18.5 0 0 0 5.6 2.83l.45-.62a13 13 0 0 1-2.13-1.03l.52-.41a13 13 0 0 0 11.16 0l.52.41c-.66.4-1.38.74-2.13 1.03l.45.62A18.5 18.5 0 0 0 21.87 17c.46-4.55-.74-8.4-2.6-11.67zM9.34 14.6a1.78 1.78 0 0 1-1.66-1.86 1.7 1.7 0 1 1 3.32 0c0 1.03-.74 1.86-1.66 1.86zm5.32 0a1.78 1.78 0 0 1-1.66-1.86 1.7 1.7 0 1 1 3.32 0c0 1.03-.74 1.86-1.66 1.86z"/></svg></a>
+        <a href="https://github.com/plugdata-team/plugdata" target="_blank" rel="noreferrer" aria-label="GitHub"><svg fill="currentColor" width="16" height="16"><use href="assets/icons.svg#github"/></svg></a>
+        <a href="https://discord.gg/eT2RxdF9Nq" target="_blank" rel="noreferrer" aria-label="Discord"><svg fill="currentColor" width="20" height="20"><use href="assets/icons.svg#discord"/></svg></a>
       </div>
     </div>
   </div>
 </footer>
 
-
-<!-- Inline object-wall builder (page-specific) -->
+<!-- Playable patch (page-specific) -->
 <script>
   (function(){
-    var OBJECTS = ["osc~","phasor~","noise~","sig~","line~","vline~","snapshot~","lop~","hip~","bp~","vcf~","biquad~","svf~","comb~","delay~","delread~","delwrite~","tabread~","tabwrite~","tabosc4~","+~","*~","-~","/~","clip~","wrap~","abs~","dac~","adc~","throw~","catch~","send~","receive~","metro","delay","pipe","trigger","select","route","spigot","f","i","+","*","moses","until","random","pack","unpack","list","expr","expr~","fexpr~","loadbang","bang","float","symbol","int","key","sine~","saw~","tri~","pulse~","impulse~","blsquare~","blsaw~","envgen~","asr~","adsr~","lag~","slew~","decay~","reverb~","freeverb~","plate.rev~","click~","drive~","fold~","wrap2~","rotate~","pan2~","pan4~","cycle~","phasor","thresh~","minimum~","maximum~","gate~","selector~","matrix~","buffir~"];
-    var wall = document.getElementById('object-wall');
-    if (!wall) return;
-    var html = '';
-    for (var i = 0; i < OBJECTS.length; i++) {
-      var cls = 'obj';
-      var name = OBJECTS[i];
-      var hasTilde = name.includes('~');
-      if (!hasTilde && i % 9 === 0) {
-        cls += ' primary';
-      }
-      if (hasTilde && i % 11 === 0) {
-        cls += ' accent';
-      }
-      html += '<span class="' + cls + '">' + name + '</span>';
+    // [x, y, text, inlets, outlets, comment], where "~" is a signal iolet and "." a control one
+    var OBJECTS = [
+      [105, 17, 'tgl', '.', '.', 'click to play'],
+      [104, 55, 'metro 200', '..', '.'],
+      [154, 101, 'cyclone/drunk 5 2', '...', '.'],
+      [154, 139, '* 7', '..', '.'],
+      [154, 177, '+ 45', '..', '.'],
+      [154, 215, 'else/bl.tri~ -midi', '~~~', '~'],
+      [10, 101, 'else/decay~ 600', '~~', '~'],
+      [74, 261, '*~', '~~', '~'],
+      [74, 299, '*~ 0.2', '~.', '~'],
+      [74, 337, 'dac~', '~~', ''],
+      [154, 295, 'scope~', '~~', '']
+    ];
+    // [from object, outlet, to object, inlet]
+    var CABLES = [[0,0,1,0],[1,0,2,0],[2,0,3,0],[3,0,4,0],[4,0,5,0],[1,0,6,0],[6,0,7,0],[5,0,7,1],[7,0,8,0],[8,0,9,0],[5,0,10,0]];
+    var GUIS = {
+      tgl: '<svg width="26" height="26"><path d="M6.6 6.6L19.4 19.4M19.4 6.6L6.6 19.4"/></svg>',
+      'scope~': '<canvas></canvas>'
+    };
+
+    var patch = document.getElementById('patch');
+    patch.innerHTML = '<div class="patch-canvas"></div>';
+    var canvas = patch.firstChild, scale;
+
+    function iolets(spec, kind) {
+      return spec.split('').map(function (type, i) {
+        return '<i class="' + kind + (type === '~' ? ' signal' : '') + '" style="left:calc(12.5px + (100% - 25px) * ' + i / (spec.length - 1 || 1) + ')"></i>';
+      }).join('');
     }
-    wall.innerHTML = html;
+    function ioletX(el, spec, i) {
+      return el.offsetLeft + 12.5 + (el.offsetWidth - 25) * i / (spec.length - 1 || 1);
+    }
+
+    var objs = OBJECTS.map(function (o) {
+      var el = document.createElement(o[2] === 'tgl' ? 'button' : 'div'), gui = GUIS[o[2]];
+      el.className = gui ? 'obj ' + o[2].replace('~', '') : 'obj';
+      el.style.left = o[0] + 'px';
+      el.style.top = o[1] + 'px';
+      el.style.minWidth = 18 * Math.max(o[3].length, o[4].length) + 'px';
+      el.innerHTML = (gui || o[2]) + iolets(o[3], 'inlet') + iolets(o[4], 'outlet') + (o[5] ? '<small>' + o[5] + '</small>' : '');
+      return canvas.appendChild(el);
+    });
+    canvas.insertAdjacentHTML('beforeend', '<svg class="cables"></svg>');
+    var svg = canvas.lastChild, tgl = objs[0], screen = objs[10].firstChild.getContext('2d');
+    tgl.setAttribute('aria-label', 'Play the patch');
+    tgl.setAttribute('aria-pressed', false);
+
+    // Same curve as Connection::getNonSegmentedPath in plugdata
+    function cablePath(x1, y1, x2, y2) {
+      var w = Math.abs(x2 - x1), h = Math.abs(y2 - y1), up = y1 - y2;
+      var shiftY = Math.min(20, Math.max(w, h) / 2);
+      var shiftX = up >= 0 ? Math.min(20, Math.min(w, h) / 2) * (x1 < x2 ? -1 : 1) : 0;
+      var straight = Math.hypot(w, h) < 4;
+      if (w <= 40 && up > 0) {
+        shiftY -= Math.pow(1 - w / 40, .9) * Math.pow(Math.min(1, up / 20), .9) * Math.max(20, up / 2);
+        straight = straight || w <= 1 || shiftY <= -up / 2;
+      }
+      return 'M' + [x1, y1] + (straight ? 'L' : 'C' + [x1 - shiftX, y1 + shiftY, x2 + shiftX, y2 - shiftY] + ' ') + [x2, y2];
+    }
+
+    function drawCables() {
+      svg.innerHTML = CABLES.map(function (c) {
+        var from = objs[c[0]], to = objs[c[2]], outlets = OBJECTS[c[0]][4];
+        var d = '" d="' + cablePath(ioletX(from, outlets, c[1]), from.offsetTop + from.offsetHeight - .5, ioletX(to, OBJECTS[c[2]][3], c[3]), to.offsetTop + .5) + '"/>';
+        return '<path class="shadow' + d + '<path class="' + d + (outlets[c[1]] === '~' ? '<path class="dash' + d : '');
+      }).join('');
+    }
+    drawCables();
+    function fit() {
+      scale = Math.min(1, patch.clientWidth / 366);
+      canvas.style.transform = 'scale(' + scale + ')';
+      patch.style.height = 413 * scale + 'px';
+    }
+    fit();
+    addEventListener('resize', fit);
+    document.fonts.ready.then(function () {
+      objs.forEach(function (el) { el.style.width = Math.floor(el.getBoundingClientRect().width / scale + .01) + 'px'; });
+      drawCables();
+    });
+
+    var dragged = false;
+    objs.forEach(function (el) {
+      el.onpointerdown = function (down) {
+        var x = el.offsetLeft, y = el.offsetTop;
+        el.setPointerCapture(down.pointerId);
+        el.onpointermove = function (e) {
+          var dx = e.clientX - down.clientX, dy = e.clientY - down.clientY;
+          if (!dragged && Math.abs(dx) + Math.abs(dy) < 4) return;
+          dragged = true;
+          el.style.left = Math.max(-canvas.offsetLeft, Math.min(patch.clientWidth / scale - canvas.offsetLeft - el.offsetWidth, x + dx / scale)) + 'px';
+          el.style.top = Math.max(0, Math.min(413 - el.offsetHeight, y + dy / scale)) + 'px';
+          drawCables();
+        };
+        el.onpointerup = function () {
+          el.onpointermove = null;
+          setTimeout(function () { dragged = false; });
+        };
+      };
+    });
+
+    var audio, osc, env, scope, metro, frame, step = 2, wave = new Float32Array(512);
+
+    function bang() {
+      var now = audio.currentTime, r = Math.random() * 2 | 0;
+      step = Math.random() < .5 ? (step + r > 5 ? step - r : step + r) : (step - r < 0 ? step + r : step - r);
+      osc.frequency.setValueAtTime(440 * Math.pow(2, (step * 7 + 45 - 69) / 12), now);
+      // [decay~ 600] drops by 60 dB in 600 ms
+      env.gain.setTargetAtTime(1, now, .001);
+      env.gain.setTargetAtTime(0, now + .005, .6 / Math.log(1000));
+    }
+
+    function drawScope() {
+      var dpr = (window.devicePixelRatio || 1) * scale, el = screen.canvas, w = 201, h = 101, i;
+      el.width = w * dpr;
+      el.height = h * dpr;
+      screen.scale(dpr, dpr);
+      screen.rect(1, 1, w - 2, h - 2);
+      screen.clip();
+
+      screen.beginPath();
+      for (i = 1; i < 8; i++) { screen.moveTo(w * i / 8, 0); screen.lineTo(w * i / 8, h); }
+      for (i = 1; i < 4; i++) { screen.moveTo(0, h * i / 4); screen.lineTo(w, h * i / 4); }
+      screen.strokeStyle = '#b7b7b7';
+      screen.stroke();
+
+      // Like scope~, 64 points that each hold the peak of 8 samples
+      screen.beginPath();
+      for (i = 0; i < 64; i++) {
+        var peak = wave.subarray(i * 8, i * 8 + 8).reduce(function (a, b) { return Math.abs(b) > Math.abs(a) ? b : a; });
+        screen.lineTo(i / 63 * (w + 2) - 1, (1 - peak) / 2 * (h - 2) + 1);
+      }
+      screen.strokeStyle = '#4d4d4d';
+      screen.stroke();
+    }
+    drawScope();
+    addEventListener('resize', drawScope);
+
+    function run() {
+      scope.getFloatTimeDomainData(wave);
+      drawScope();
+      if (metro || env.gain.value > .001) frame = requestAnimationFrame(run);
+      else audio.suspend();
+    }
+
+    tgl.onclick = function () {
+      if (dragged) return;
+      if (!audio) {
+        audio = new (window.AudioContext || window.webkitAudioContext)();
+        osc = new OscillatorNode(audio, { type: 'triangle' });
+        env = new GainNode(audio, { gain: 0 });
+        scope = new AnalyserNode(audio, { fftSize: 512 });
+        osc.connect(env).connect(new GainNode(audio, { gain: .2 })).connect(audio.destination);
+        osc.connect(scope);
+        osc.start();
+      }
+      clearInterval(metro);
+      metro = tgl.classList.toggle('on') && setInterval(bang, 200);
+      tgl.setAttribute('aria-pressed', !!metro);
+      if (metro) {
+        audio.resume();
+        bang();
+        cancelAnimationFrame(frame);
+        run();
+      }
+    };
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && metro) tgl.click();
+    });
   })();
 </script>
 <script src="code-box.js"></script>
 <script src="main.js"></script>
+<script src="store.js"></script>
 <script>
-spawnPatchCarousel();
+  const os = detectOS();
+  document.getElementById('os-name').textContent = OS_NAMES[os] ?? 'your platform';
+  if (os === 'ios') document.querySelector('.hero .btn-primary').href = 'https://apps.apple.com/us/app/plugdata/id6473122351';
 </script>
 </body>
 </html>

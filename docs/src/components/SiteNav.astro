@@ -1,0 +1,11 @@
+---
+const links = ['Home', 'About', 'Download', 'Documentation', 'Support', 'Store'];
+---
+
+<nav aria-label="Primary">
+  {links.map((label) => (
+    <a href={label === 'Home' ? '/' : label === 'Documentation' ? '/documentation/' : `/${label.toLowerCase()}`} class:list={{ active: label === 'Documentation' }}>
+      {label}
+    </a>
+  ))}
+</nav>
