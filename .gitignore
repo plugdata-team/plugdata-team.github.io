@@ -2,7 +2,6 @@
 node_modules/
 .ropeproject/
 __pycache__/
-_book/
 
 # Local working copies and notes
 /docs-backup/
@@ -10,3 +9,6 @@ _book/
 /docs-review.md
 /plugdata-discovery/
 /screenshots/
+dist/
+.astro/
+.plugdata/

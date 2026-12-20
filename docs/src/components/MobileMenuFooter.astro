@@ -1,0 +1,24 @@
+---
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import SiteNav from './SiteNav.astro';
+---
+
+<div class="mobile-footer">
+  <SiteNav />
+  <div class="sl-flex"><SocialIcons /></div>
+</div>
+
+<style>
+  .mobile-footer {
+    padding: 1rem 0;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .mobile-footer :global(nav) {
+    display: grid;
+    margin-bottom: 0.75rem;
+  }
+  .mobile-footer > div {
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+  }
+</style>

@@ -301,7 +301,7 @@
       "Author": "ORU Audio",
       "Release date": "2024-11-18",
       "Download": "https://oruaudio.gumroad.com/l/holo106/plugdatashop",
-      "Description": "A faithful emulation of the iconic Juno-106 chorus ciruit with some additional modern features.",
+      "Description": "A faithful emulation of the iconic Juno-106 chorus circuit with some additional modern features.",
       "Price": "$24,99",
       "StoreThumb": "HOLO-106"
     },
@@ -330,7 +330,7 @@
       "Author": "Ensonic",
       "Release date": "2025-01-05",
       "Download": "https://plugdata-discovery.s3.eu-north-1.amazonaws.com/wico3.zip",
-      "Description": "Single band phase-scope with stereo width control.",
+      "Description": "Three-band phase-scope with stereo width control.",
       "Price": "Free",
       "Version": "0.1.0",
       "StoreThumb": "Ensonic-WiCo-3"
@@ -391,7 +391,7 @@
       "StoreThumb": "lp_corruption-crusher"
     },
     {
-      "Title": "Shutterstock",
+      "Title": "Stuttershock",
       "Author": "-LightningPig",
       "Release date": "2024-12-15",
       "Download": "https://plugdata-discovery.s3.eu-north-1.amazonaws.com/-LP-Stuttershock(v0.3.1).zip",
@@ -453,7 +453,7 @@
       "Author": "Sound Codex",
       "Release date": "2024-08-05",
       "Download": "https://www.patreon.com/posts/daedalus-v1-0-2-109511951",
-      "Description": "Dual sequencer generative synthesizer, inspired the by Moog Labyrinth",
+      "Description": "Dual sequencer generative synthesizer, inspired by the Moog Labyrinth",
       "Price": "Paid",
       "StoreThumb": "sc_daedalus"
     },
@@ -471,14 +471,14 @@
       "Author": "(un)familiar.",
       "Release date": "2024-09-22",
       "Download": "https://unfamiliartunes.gumroad.com/l/the-gusher",
-      "Description": "Volume and pitch tracking square wave oscilator effect",
+      "Description": "Volume and pitch tracking square wave oscillator effect",
       "Price": "Free",
       "StoreThumb": "uf_the-gusher"
     },
     {
       "Title": "Reso-Tape",
       "Author": "Ben Cheal",
-      "Release date": " 2024-12-24",
+      "Release date": "2024-12-24",
       "Download": "https://bencheal.gumroad.com/l/ResoTape?layout=profile",
       "Description": "Pitch Shifter inspired by Shepard tones, Karplus strong string synthesis, and tape delays",
       "Price": "Free",
@@ -625,7 +625,7 @@
     {
       "Title": "Spira",
       "Author": "Ben Cheal",
-      "Release date": "2025-1-10",
+      "Release date": "2025-01-10",
       "Download": "https://koil.uk/spira",
       "Description": "The spiral resonator",
       "Price": "£8.99",
