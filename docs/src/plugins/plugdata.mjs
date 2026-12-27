@@ -1,8 +1,9 @@
 // Markdown extras:
 //   code blocks    -> <code-box> (../../../code-box.js)
 //   `[object args]` -> link to the object's page in the online reference
-//   :icon-name:    -> plugdata UI icon from src/icons/name.svg
+//   :icon-name:    -> plugdata UI icon from icons/name.svg in the documentation
 //   page.md links  -> page URLs
+//   <kbd data-command="Save patch">Cmd+S</kbd> -> separate keys; the app shows the reader's own shortcut for that command instead
 import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { resolve } from '../reference.mjs';
@@ -16,9 +17,30 @@ const textOf = (node) => node.value ?? node.children?.map(textOf).join('') ?? ''
 function icons(value) {
   return value.split(/:icon-([a-z-]+):/).map((part, i) => {
     if (i % 2 === 0) return text(part);
-    const src = `data:image/svg+xml,${encodeURIComponent(file(`../icons/${part}.svg`))}`;
+    const src = `data:image/svg+xml,${encodeURIComponent(file(`../content/docs/icons/${part}.svg`))}`;
     return element('img', { className: ['ui-icon'], src, alt: '' });
   });
+}
+
+const keys = (shortcut) => !shortcut ? '<kbd class="unset">no shortcut</kbd>' : shortcut
+  .split(' or ').map((keys) => keys.split('+').map((key) => `<kbd>${key}</kbd>`).join('+')).join(' or ')
+  // MarkdownContent.astro keeps the one for the reader's system
+  .replaceAll('<kbd>Cmd</kbd>', '$&/<kbd>Ctrl</kbd>')
+  // A Mac's Delete key is the Backspace of other keyboards
+  .replace('<kbd>Backspace</kbd> or ', '<span class="pc-only">$&</span>');
+
+// Where the other styles of ShortcutSelect.astro differ from the Pure Data (QWERTY) shortcuts in the pages; '' is none.
+// From getCommandInfo() in plugdata's PluginEditor.cpp and resetKeyMappingsToMaxCallback() in KeyMappingSettingsPanel.h
+const azerty = { 'New object': 'Cmd+&amp;', 'New msg': 'Cmd+é', 'New floatbox': 'Cmd+"', 'New listbox': "Cmd+'", 'New comment': 'Cmd+(' };
+const max = {
+  'New object': 'N', 'New msg': 'M', 'New floatbox': 'F', 'New comment': 'C', 'New bng': 'B', 'New tgl': 'T', 'New nbx': 'I', 'New vsl': 'S',
+  'New listbox': '', 'New hsl': '', 'New vradio': '', 'New hradio': '', 'New vu': '', 'New garray': '', 'New graph': '', 'New cnv': '',
+};
+
+function shortcut(command, pd) {
+  const styles = { pd, azerty: azerty[command] ?? pd, max: max[command] ?? pd };
+  if (styles.azerty === pd && styles.max === pd) return keys(pd);
+  return Object.entries(styles).map(([style, shortcut]) => `<span class="shortcut ${style}">${keys(shortcut)}</span>`).join('');
 }
 
 export default function plugdata({ base }) {
@@ -26,7 +48,7 @@ export default function plugdata({ base }) {
   async function screenshot(properties) {
     const name = properties.src.split('/images/plugdata/')[1].replace('.webp', '');
     const url = `${base}/images/plugdata/${name}`;
-    const { width, height } = await sharp(new URL(`../../images/plugdata/${name}.webp`, import.meta.url).pathname).metadata();
+    const { width, height } = await sharp(new URL(`../content/docs/images/plugdata/${name}.webp`, import.meta.url).pathname).metadata();
     Object.assign(properties, { src: `${url}.webp`, srcSet: `${url}@2x.webp 2x`, width, height, loading: 'lazy', decoding: 'async' });
   }
 
@@ -37,8 +59,11 @@ export default function plugdata({ base }) {
       const code = node.children[0];
       const source = textOf(code).trimEnd();
       const lang = code.properties?.className?.[0]?.replace('language-', '');
-      const label = /^#[XN] /.test(source) ? 'Pd patch' : ({ bash: 'Terminal', json: 'JSON' }[lang] ?? 'Code');
-      return element('code-box', { label }, [text(source)]);
+      if (/^#[XN] /.test(source)) return element('code-box', { label: 'Pd patch', collapsible: true }, [text(source)]);
+      // plugdata can't paste "[object args]", so Copy gives it patch text
+      const object = source.match(/^\[(.+)\]$/);
+      if (object) return element('code-box', { label: 'Object', copy: `#X obj 0 0 ${object[1].replace(/[$,;]/g, '\\$&')};` }, [text(source)]);
+      return element('code-box', { label: { bash: 'Terminal', json: 'JSON' }[lang] ?? 'Code' }, [text(source)]);
     }
 
     if (tagName === 'code') {
@@ -58,7 +83,9 @@ export default function plugdata({ base }) {
       // ":icon-x:" can arrive split over several text nodes
       const merged = [];
       for (const child of node.children) {
-        if (child.type === 'text' && merged.at(-1)?.type === 'text') merged.at(-1).value += child.value;
+        if (child.value === '</kbd>' && merged.at(-2)?.value?.startsWith('<kbd data-command=')) {
+          merged.splice(-2, 2, { type: 'raw', value: shortcut(merged.at(-2).value.split('"')[1], merged.at(-1).value) });
+        } else if (child.type === 'text' && merged.at(-1)?.type === 'text') merged.at(-1).value += child.value;
         else merged.push(child);
       }
       node.children = merged.flatMap((child) =>
@@ -72,5 +99,10 @@ export default function plugdata({ base }) {
     const images = [];
     transform(tree, false, images);
     await Promise.all(images);
+    const blocks = tree.children.filter((node) => node.type === 'element');
+    blocks.forEach((node, i) => {
+      const image = blocks[i - 1]?.children[0];
+      if (node.properties.collapsible && image?.tagName === 'img') node.properties['image-width'] = image.properties.width;
+    });
   };
 }

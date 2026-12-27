@@ -1,0 +1,61 @@
+---
+import Select from '@astrojs/starlight/components/Select.astro';
+
+// The keys of the styles other than pd are in ../plugins/plugdata.mjs
+const styles = { pd: 'Pure Data (QWERTY)', azerty: 'Pure Data (AZERTY)', max: 'Max/MSP' };
+---
+
+<div class="shortcut-select sl-hidden lg:sl-block" title="Keyboard shortcuts">
+  <Select
+    label="Keyboard shortcuts"
+    width="14em"
+    options={Object.entries(styles).map(([value, label]) => ({ value, label, selected: value === 'pd' }))}
+  >
+    <!-- The keyboard icon of plugdata's settings -->
+    <svg slot="icon" viewBox="171 233 1706 1706" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="128" stroke-linecap="round">
+      <rect x="235" y="553" width="1578" height="1066" rx="128"></rect>
+      <path d="M572 1363h904"></path>
+      <path d="M512 830h1025M640 1086h769" stroke-width="170" stroke-dasharray="0 256"></path>
+    </svg>
+  </Select>
+</div>
+
+<!-- Inline, so the chosen style is known before the page is first painted -->
+<script is:inline>
+  {
+    const select = document.querySelector('.shortcut-select select');
+    const show = () => (document.documentElement.dataset.shortcuts = select.value);
+    select.value = localStorage.getItem('shortcuts') ?? 'pd';
+    show();
+    select.onchange = () => {
+      localStorage.setItem('shortcuts', select.value);
+      show();
+    };
+  }
+</script>
+
+<style is:global>
+  /* Stays at the bottom of the right sidebar, where a long "On this page" fades out under it */
+  @media (min-width: 72rem) {
+    .right-sidebar {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  .shortcut-select {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    padding: 2rem var(--sl-sidebar-pad-x) 0.5rem;
+    background: linear-gradient(transparent, var(--sl-color-bg) 1.5rem);
+  }
+  .shortcut-select label {
+    --sl-label-icon-size: 1rem;
+    width: fit-content;
+  }
+  html[data-shortcuts='azerty'] .shortcut:not(.azerty),
+  html[data-shortcuts='max'] .shortcut:not(.max),
+  html:not([data-shortcuts='azerty'], [data-shortcuts='max']) .shortcut:not(.pd) {
+    display: none;
+  }
+</style>

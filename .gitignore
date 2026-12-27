@@ -11,4 +11,6 @@ __pycache__/
 /screenshots/
 dist/
 .astro/
-.plugdata/
+
+# The documentation: filled by docs/scripts/fetch-docs.mjs, or a checkout of plugdata-documentation
+/docs/documentation/
