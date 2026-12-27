@@ -39,6 +39,12 @@
     font-size: var(--sl-text-code-sm);
 }
 
+.sl-markdown-content kbd.unset {
+    border-style: dashed;
+    border-bottom-width: 1px;
+    color: var(--sl-color-gray-3);
+}
+
 /* The monospace font's ⌘⌃⌥⇧ are tiny */
 html.mac .sl-markdown-content kbd {
     font-family: -apple-system, sans-serif;
@@ -139,6 +145,24 @@ code-box:not(:defined) {
     display: block;
     overflow: auto;
     white-space: pre;
+}
+/* Reserve space while the component loads. If it fails, reveal the patch text after a second. */
+@media (scripting: enabled) {
+    code-box[collapsible]:not(:defined) {
+        animation: wait-for-code-box 0s 1s backwards;
+    }
+    code-box[image-width]:not(:defined) {
+        --placeholder-height: 26px;
+    }
+}
+@keyframes wait-for-code-box {
+    from {
+        height: var(--placeholder-height, 34px);
+        visibility: hidden;
+    }
+}
+.sl-markdown-content code-box[image-width] {
+    margin-top: 0;
 }
 
 .sl-markdown-content .ui-icon {

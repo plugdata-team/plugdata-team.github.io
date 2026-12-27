@@ -6,10 +6,6 @@ on:
   push:
     branches: ["main"]
 
-  # Picks up changes to the object documentation in the plugdata repository
-  schedule:
-    - cron: '0 0 * * 0'
-
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -42,11 +38,21 @@ jobs:
         run: |
           npm ci --prefix docs
           npm run build --prefix docs
+          mkdir _site
+          mv docs/dist _site/documentation
+      # The docs-testing release at /docs-testing. Without that release, the website is deployed without it
+      - name: Build documentation preview
+        continue-on-error: true
+        env:
+          DOCS_RELEASE: docs-testing
+          DOCS_BASE: /docs-testing
+        run: |
+          rm -rf docs/documentation
+          npm run build --prefix docs
+          mv docs/dist _site/docs-testing
       - name: Assemble site and URL redirects
         run: |
-          mkdir -p _site
           cp -R CNAME *.html *.js *.css store.json assets thumbnails _site/
-          mv docs/dist _site/documentation
           node docs/scripts/pages-aliases.mjs _site
       - name: Setup Pages
         uses: actions/configure-pages@v5
