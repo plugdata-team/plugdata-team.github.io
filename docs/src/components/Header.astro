@@ -2,12 +2,14 @@
 import Search from '@astrojs/starlight/components/Search.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import logo from '../../../assets/plugdata-logo.png';
+import DiffToggle from './DiffToggle.astro';
 import SiteNav from './SiteNav.astro';
 ---
 
 <div class="bar">
   <a class="brand" href="/"><img src={logo.src} alt="" width="26" height="26" />plugdata</a>
   <div class="search"><Search /></div>
+  {process.env.DOCS_DIFF && <DiffToggle />}
   <div class="sl-hidden md:sl-flex"><SiteNav /></div>
   <div class="icons sl-hidden md:sl-flex"><SocialIcons /><a class="download" href="/download">Download</a></div>
 </div>

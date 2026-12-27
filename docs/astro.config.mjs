@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { defineConfig, sharpImageService } from 'astro/config';
+import diff from './src/diff.mjs';
 import plugdata from './src/plugins/plugdata.mjs';
 
 const base = process.env.DOCS_BASE ?? '/documentation';
@@ -80,5 +81,7 @@ export default defineConfig({
       ],
       sidebar,
     }),
+    // DOCS_DIFF is the folder with the build of the live documentation
+    ...(process.env.DOCS_DIFF ? [diff(process.env.DOCS_DIFF, base)] : []),
   ],
 });

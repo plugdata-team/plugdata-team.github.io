@@ -40,16 +40,27 @@ jobs:
           npm run build --prefix docs
           mkdir _site
           mv docs/dist _site/documentation
-      # The docs-testing release at /docs-testing. Without that release, the website is deployed without it
+      # The docs-testing release at /docs-testing, with its differences from the live documentation. Without that release, the website is deployed without it
       - name: Build documentation preview
         continue-on-error: true
         env:
           DOCS_RELEASE: docs-testing
           DOCS_BASE: /docs-testing
+          DOCS_DIFF: ../_site/documentation
         run: |
           rm -rf docs/documentation
           npm run build --prefix docs
           mv docs/dist _site/docs-testing
+      # Likewise for the docs-develop release, without differences
+      - name: Build develop documentation
+        continue-on-error: true
+        env:
+          DOCS_RELEASE: docs-develop
+          DOCS_BASE: /docs-develop
+        run: |
+          rm -rf docs/documentation docs/dist
+          npm run build --prefix docs
+          mv docs/dist _site/docs-develop
       - name: Assemble site and URL redirects
         run: |
           cp -R CNAME *.html *.js *.css store.json assets thumbnails _site/
