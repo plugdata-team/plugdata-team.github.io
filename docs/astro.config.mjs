@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
@@ -6,7 +6,7 @@ import starlight from '@astrojs/starlight';
 import { defineConfig, sharpImageService } from 'astro/config';
 import plugdata from './src/plugins/plugdata.mjs';
 
-const base = '/documentation';
+const base = process.env.DOCS_BASE ?? '/documentation';
 
 const mime = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
@@ -33,6 +33,10 @@ const devSite = {
   },
 };
 
+// The groups of the documentation's index start out closed
+const sidebar = JSON.parse(readFileSync('src/content/docs/index.json', 'utf8'))
+  .map((entry) => (entry.items ? { ...entry, collapsed: true } : entry));
+
 export default defineConfig({
   site: 'https://plugdata.org',
   base,
@@ -56,6 +60,7 @@ export default defineConfig({
         Header: './src/components/Header.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
         MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+        PageSidebar: './src/components/PageSidebar.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
       },
       social: [
@@ -63,6 +68,8 @@ export default defineConfig({
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/eT2RxdF9Nq' },
       ],
       head: [
+        // A preview under another base path stays out of search engines
+        ...(process.env.DOCS_BASE ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }] : []),
         {
           tag: 'link',
           attrs: {
@@ -71,36 +78,7 @@ export default defineConfig({
           },
         },
       ],
-      sidebar: [
-        'index',
-        'using-patches',
-        {
-          label: 'Getting started',
-          collapsed: true,
-          items: [{ slug: 'getting-started', label: 'Installation' }, 'audio-setup', 'basic-principles'],
-        },
-        {
-          label: 'The interface',
-          collapsed: true,
-          items: [{ slug: 'interface', label: 'Overview' }, 'editing-patches', 'sidebar', 'settings', 'shortcuts'],
-        },
-        {
-          label: 'Tutorial',
-          collapsed: true,
-          items: [
-            { slug: 'tutorial', label: 'Overview' },
-            'first-patch', 'math-and-timing', 'polyphony', 'subpatches', 'arrays', 'building-plugins', 'lua', 'how-to-continue',
-          ],
-        },
-        'daw',
-        'faq',
-        'troubleshooting',
-        'compiling-patches',
-        'building-from-source',
-        { label: 'Object reference', link: '/reference/' },
-        'resources',
-        'glossary',
-      ],
+      sidebar,
     }),
   ],
 });

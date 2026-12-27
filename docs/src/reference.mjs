@@ -1,10 +1,11 @@
-// The object documentation from the plugdata repository, fetched by scripts/fetch-docs.mjs
+// The object reference of the documentation
 import { readdirSync, readFileSync } from 'node:fs';
 
-const ROOT = '.plugdata/Resources/Documentation';
+const ROOT = 'documentation/reference';
 const ORIGINS = ['vanilla', 'ELSE', 'plugdata', 'cyclone', 'heavylib', 'pdlua', 'Gem'];
 
 export const objects = readdirSync(ROOT)
+  .filter((origin) => !origin.startsWith('.'))
   .flatMap((origin) =>
     readdirSync(`${ROOT}/${origin}`)
       .filter((file) => file.endsWith('.json'))
