@@ -17,6 +17,7 @@
 .origin-heavylib { color: hsl(340 70% 46%); border-color: hsl(340 70% 50% / 0.3); background: hsl(340 70% 96%); }
 .origin-pdlua { color: hsl(200 70% 38%); border-color: hsl(200 70% 45% / 0.3); background: hsl(200 70% 96%); }
 .origin-plugdata { color: hsl(48 80% 32%); border-color: hsl(48 80% 40% / 0.3); background: hsl(48 80% 96%); }
+[data-plugdata-theme][data-theme='dark'] .origin { background: none; filter: brightness(1.6); }
 
 /* Object list */
 
@@ -25,7 +26,7 @@
     top: var(--sl-nav-height);
     z-index: 2;
     padding: 0.75rem 0;
-    background: #fff;
+    background: var(--sl-color-black);
 }
 .ref-search input {
     width: 100%;
@@ -81,14 +82,14 @@
     padding: 0.25rem 0.75rem;
     border: 1px solid var(--sl-color-hairline);
     border-radius: 9999px;
-    background: #fff;
+    background: var(--sl-color-black);
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-xs);
     font-weight: 500;
     cursor: pointer;
 }
 .ref-chips input:checked + span {
-    border-color: hsl(212 90% 48% / 0.4);
+    border-color: color-mix(in srgb, var(--sl-color-accent) 40%, transparent);
     background: var(--sl-color-accent-low);
     color: var(--sl-color-accent-high);
 }
@@ -186,16 +187,16 @@ main:has(.object) h1 {
     padding: 3rem 1rem;
     border: 1px solid var(--sl-color-hairline);
     border-radius: 0.75rem;
-    background: radial-gradient(hsl(220 12% 82%) 1px, transparent 1px) -1px -1px / 22px 22px;
+    background: radial-gradient(var(--canvas-dots) 1px, transparent 1px) -1px -1px / 22px 22px;
     overflow-x: auto;
 }
 .object-box {
     position: relative;
     height: 24px;
     padding: 0 7px;
-    border: 1px solid rgb(183 183 183);
+    border: 1px solid var(--object-outline);
     border-radius: 3px;
-    background: #fff;
+    background: var(--sl-color-black);
     font-size: 15px;
     font-weight: 500;
     line-height: 22px;
@@ -213,10 +214,10 @@ main:has(.object) h1 {
 .object-box .outlets { bottom: -1px; }
 .object-box i {
     width: 11px;
-    border: 1px solid rgb(183 183 183);
-    background: hsl(212 90% 48%);
+    border: 1px solid var(--object-outline);
+    background: var(--sl-color-accent);
 }
-.object-box i.signal { background: hsl(22 92% 54%); }
+.object-box i.signal { background: var(--signal); }
 .object-box .inlets i { border-radius: 0 0 6px 6px; }
 .object-box .outlets i { border-radius: 6px 6px 0 0; }
 

@@ -1,4 +1,31 @@
-<!-- The rest of the site has no dark theme -->
+<!-- Inline, so that the page is first painted in the chosen theme. ThemeSelect.astro is the menu for it -->
 <script is:inline>
-  document.documentElement.dataset.theme = 'light';
+  {
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    // MarkdownContent.astro also calls this, for the screenshots
+    window.showTheme = () => {
+      const chosen = localStorage.getItem('theme');
+      const theme = chosen ?? (system.matches ? 'dark' : 'light');
+      const page = document.documentElement.dataset;
+      page.plugdataTheme = theme;
+      page.theme = ['dark', 'fangs', 'max'].includes(theme) ? 'dark' : 'light';
+      for (const select of document.querySelectorAll('.theme-select select')) select.value = chosen ?? 'system';
+      for (const image of document.querySelectorAll('img[data-themes]')) {
+        const folder = image.dataset.themes.split(' ').includes(theme) ? `${theme}/` : '';
+        for (const key of ['src', 'srcset']) {
+          const url = image.getAttribute(key).replace(/(\/images\/plugdata\/)(\w+\/)?/, `$1${folder}`);
+          if (image.getAttribute(key) !== url) image.setAttribute(key, url);
+        }
+      }
+    };
+    showTheme();
+    system.addEventListener('change', showTheme);
+    document.addEventListener('DOMContentLoaded', showTheme);
+    document.addEventListener('change', ({ target }) => {
+      if (!target.matches('.theme-select select')) return;
+      if (target.value === 'system') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', target.value);
+      showTheme();
+    });
+  }
 </script>

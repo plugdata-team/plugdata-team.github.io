@@ -28,6 +28,47 @@
     --sl-color-orange: hsl(22 92% 54%);
     --sl-color-orange-high: hsl(22 90% 34%);
     --sl-nav-height: 3.5rem;
+    --canvas-dots: hsl(220 12% 82%);
+    --object-outline: rgb(183 183 183);
+    --signal: hsl(22 92% 54%);
+}
+
+/* The other themes, after those in plugdata's LookAndFeel.h. Paper is always light */
+@media screen {
+    :root[data-plugdata-theme='dark'] { --page: #1f1f1f; --sl-color-bg: #191919; --text: #e1e1e1; --sl-color-accent: #42a2c8; --object-outline: #555; --signal: #ff8500; }
+    :root[data-plugdata-theme='fangs'] { --page: #2c2c2c; --sl-color-bg: #232323; --text: #fff; --sl-color-accent: #5bcefa; --object-outline: #626262; --signal: #ffacab; }
+    :root[data-plugdata-theme='warm'] { --page: #e7e2d8; --sl-color-bg: #dedad3; --text: #35322d; --sl-color-accent: #2f6f91; --object-outline: #968e82; --signal: #ff8502; }
+    :root[data-plugdata-theme='classic'] { --page: #fff; --sl-color-bg: #fff; --text: #000; --line: #000; --sl-color-accent: #0060df; --object-outline: #000; --signal: #000; }
+    :root[data-plugdata-theme='max'] { --page: #3f3f3f; --sl-color-bg: #333; --text: #e4e4e4; --sl-color-accent: #72aedf; --object-outline: #696969; --signal: #e1ef00; }
+
+    :root[data-plugdata-theme]:not([data-plugdata-theme='light']) {
+        --sl-color-white: var(--text);
+        --sl-color-gray-1: color-mix(in srgb, var(--text) 95%, var(--page));
+        --sl-color-gray-2: color-mix(in srgb, var(--text) 88%, var(--page));
+        --sl-color-gray-3: color-mix(in srgb, var(--text) 72%, var(--page));
+        --sl-color-gray-4: color-mix(in srgb, var(--text) 45%, var(--page));
+        --sl-color-gray-5: color-mix(in srgb, var(--text) 20%, var(--page));
+        --sl-color-gray-6: color-mix(in srgb, var(--text) 11%, var(--page));
+        --sl-color-gray-7: color-mix(in srgb, var(--text) 7%, var(--page));
+        --sl-color-black: var(--page);
+        --sl-color-bg-nav: var(--sl-color-bg);
+        --sl-color-bg-sidebar: var(--sl-color-bg);
+        --sl-color-bg-inline-code: var(--sl-color-gray-6);
+        --sl-color-hairline: var(--line, color-mix(in srgb, var(--text) 15%, var(--page)));
+        --sl-color-hairline-light: var(--sl-color-hairline);
+        --sl-color-hairline-shade: var(--sl-color-hairline);
+        --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 18%, var(--page));
+        --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 70%, var(--text));
+        --sl-color-blue-low: var(--sl-color-accent-low);
+        --sl-color-orange-low: color-mix(in srgb, var(--sl-color-orange) 15%, var(--page));
+        --sl-color-orange-high: color-mix(in srgb, var(--sl-color-orange) 60%, var(--text));
+        --canvas-dots: var(--sl-color-gray-5);
+    }
+
+    /* These are drawn in dark grey */
+    [data-plugdata-theme][data-theme='dark'] :is(.ui-icon, .cmd-gen-segments img) {
+        filter: invert(1);
+    }
 }
 
 .sl-markdown-content kbd {
@@ -107,7 +148,7 @@ a[rel='me'][href*='discord'] {
 
 .main-pane {
     min-height: calc(100vh - var(--sl-nav-height));
-    background: #fff;
+    background: var(--sl-color-black);
 }
 
 .sidebar-content details li,
@@ -177,22 +218,22 @@ a.obj-ref {
     text-decoration: none;
 }
 .sl-markdown-content a.obj-ref code {
-    color: hsl(212 80% 34%);
+    color: var(--sl-color-accent-high);
 }
 a.obj-ref:hover code {
     text-decoration: underline;
 }
 
 #cmd-gen {
-    border: 1px solid hsl(220 14% 90%);
+    border: 1px solid var(--sl-color-hairline);
     border-radius: 12px;
-    background: #fff;
+    background: var(--sl-color-black);
     box-shadow: 0 1px 2px hsl(220 18% 14% / 0.04), 0 8px 24px -12px hsl(220 18% 14% / 0.08);
     padding: 24px;
     margin: 20px 0 32px;
     display: flow-root;
     font: 14px/1.5 "Inter", system-ui, -apple-system, sans-serif;
-    color: hsl(220 18% 14%);
+    color: var(--sl-color-white);
 }
 #cmd-gen fieldset {
     border: 0;
@@ -206,7 +247,7 @@ a.obj-ref:hover code {
     padding: 0;
     font-size: 12px;
     font-weight: 500;
-    color: hsl(220 10% 44%);
+    color: var(--sl-color-gray-3);
 }
 .cmd-gen-segments label,
 .cmd-gen-generators {
@@ -227,9 +268,9 @@ a.obj-ref:hover code {
     gap: 8px;
     height: 38px;
     padding: 0 16px;
-    border: 1px solid hsl(220 14% 90%);
+    border: 1px solid var(--sl-color-hairline);
     border-radius: 8px;
-    background: hsl(0 0% 98%);
+    background: var(--sl-color-bg);
     cursor: pointer;
 }
 .cmd-gen-segments span img {
@@ -237,15 +278,15 @@ a.obj-ref:hover code {
     height: 18px;
 }
 .cmd-gen-segments span:hover {
-    background: hsl(220 14% 96%);
+    background: var(--sl-color-gray-7);
 }
 .cmd-gen-segments input:checked + span {
-    background: hsl(212 90% 96%);
-    border-color: hsl(212 90% 48% / 0.4);
-    color: hsl(212 90% 48%);
+    background: var(--sl-color-accent-low);
+    border-color: color-mix(in srgb, var(--sl-color-accent) 40%, transparent);
+    color: var(--sl-color-accent);
 }
 .cmd-gen-segments input:focus-visible + span {
-    outline: 2px solid hsl(212 90% 48%);
+    outline: 2px solid var(--sl-color-accent);
     outline-offset: 2px;
 }
 .cmd-gen-options {
@@ -272,7 +313,7 @@ a.obj-ref:hover code {
 }
 .cmd-gen-option input {
     margin: 0;
-    accent-color: hsl(212 90% 48%);
+    accent-color: var(--sl-color-accent);
 }
 .cmd-gen-option label:has(:disabled) {
     opacity: 0.5;
@@ -286,14 +327,14 @@ a.obj-ref:hover code {
     border: 1px solid hsl(220 10% 70%);
     border-radius: 50%;
     background: none;
-    color: hsl(220 10% 44%);
+    color: var(--sl-color-gray-3);
     font: 600 10px/14px "Inter", sans-serif;
     cursor: help;
 }
 .cmd-gen-info:hover,
 .cmd-gen-info:focus-visible {
-    border-color: hsl(212 90% 48%);
-    color: hsl(212 90% 48%);
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-accent);
 }
 .cmd-gen-tip {
     visibility: hidden;
@@ -305,8 +346,8 @@ a.obj-ref:hover code {
     max-width: 100%;
     padding: 10px 12px;
     border-radius: 8px;
-    background: hsl(220 18% 14%);
-    color: #fff;
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
     font-size: 12px;
 }
 #cmd-gen .cmd-gen-tip code {
@@ -314,7 +355,7 @@ a.obj-ref:hover code {
     margin-bottom: 4px;
     padding: 0;
     background: none;
-    color: hsl(212 90% 80%);
+    color: color-mix(in srgb, var(--sl-color-accent) 40%, var(--sl-color-black));
     font: 11px "JetBrains Mono", ui-monospace, Menlo, monospace;
     overflow-wrap: anywhere;
 }
@@ -324,5 +365,5 @@ a.obj-ref:hover code {
 }
 #cmd-gen .cmd-gen-note {
     margin: 12px 0 0;
-    color: hsl(220 10% 44%);
+    color: var(--sl-color-gray-3);
 }

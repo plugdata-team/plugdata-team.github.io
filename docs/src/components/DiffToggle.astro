@@ -68,13 +68,13 @@
   }
 
   .diff-ins {
-    --diff-bg: hsl(137 60% 94%);
-    --diff-word: hsl(137 55% 78%);
+    --diff-bg: light-dark(hsl(137 60% 94%), hsl(137 35% 17%));
+    --diff-word: light-dark(hsl(137 55% 78%), hsl(137 40% 30%));
     --diff-line: hsl(137 50% 42%);
   }
   .diff-del {
-    --diff-bg: hsl(0 90% 96%);
-    --diff-word: hsl(0 85% 86%);
+    --diff-bg: light-dark(hsl(0 90% 96%), hsl(0 35% 20%));
+    --diff-word: light-dark(hsl(0 85% 86%), hsl(0 45% 36%));
     --diff-line: hsl(0 70% 58%);
   }
   h1 :is(.diff-ins, .diff-del) {
@@ -155,11 +155,11 @@
   .diff .sidebar-content a[data-added]::before {
     content: '+' attr(data-added);
     margin-inline-start: auto;
-    color: hsl(137 60% 30%);
+    color: light-dark(hsl(137 60% 30%), hsl(137 50% 60%));
   }
   .diff .sidebar-content a[data-added]::after {
     content: '−' attr(data-removed);
-    color: hsl(0 65% 48%);
+    color: light-dark(hsl(0 65% 48%), hsl(0 80% 70%));
   }
   /* Changed objects in the object reference */
   .diff .ref-card[data-added] {
@@ -168,7 +168,7 @@
   .diff-removed a {
     display: block;
     padding: 0.3em var(--sl-sidebar-item-padding-inline);
-    color: hsl(0 65% 48%);
+    color: light-dark(hsl(0 65% 48%), hsl(0 80% 70%));
     font-size: var(--sl-text-sm);
     text-decoration: line-through;
   }

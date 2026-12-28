@@ -1,0 +1,20 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import Select from '@astrojs/starlight/components/Select.astro';
+
+// Their colours are in ../styles/docs.css, and ThemeProvider.astro applies them
+const themes = ['System', 'Light', 'Dark', 'Fangs', 'Warm', 'Classic', 'Max'];
+---
+
+<div class="theme-select" title="Theme">
+  <Select
+    label="Theme"
+    width="7em"
+    options={themes.map((label) => ({ value: label.toLowerCase(), label, selected: label === 'System' }))}
+  >
+    <Fragment slot="icon">
+      <Icon name="moon" class="light:sl-hidden" />
+      <Icon name="sun" class="dark:sl-hidden" />
+    </Fragment>
+  </Select>
+</div>

@@ -1,11 +1,12 @@
 ---
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import SiteNav from './SiteNav.astro';
+import ThemeSelect from './ThemeSelect.astro';
 ---
 
 <div class="mobile-footer">
   <SiteNav />
-  <div class="sl-flex"><SocialIcons /></div>
+  <div class="sl-flex"><SocialIcons /><ThemeSelect /></div>
 </div>
 
 <style>
@@ -18,7 +19,11 @@ import SiteNav from './SiteNav.astro';
     margin-bottom: 0.75rem;
   }
   .mobile-footer > div {
+    align-items: center;
     gap: 0.25rem;
     padding-inline: 0.25rem;
+  }
+  .mobile-footer :global(.theme-select) {
+    margin-inline-start: auto;
   }
 </style>

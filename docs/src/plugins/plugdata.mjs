@@ -4,7 +4,7 @@
 //   :icon-name:    -> plugdata UI icon from icons/name.svg in the documentation
 //   page.md links  -> page URLs
 //   <kbd data-command="Save patch">Cmd+S</kbd> -> separate keys; the app shows the reader's own shortcut for that command instead
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
 import { resolve } from '../reference.mjs';
 
@@ -44,12 +44,16 @@ function shortcut(command, pd) {
 }
 
 export default function plugdata({ base }) {
-  // Screenshots are served from public/ rather than by Astro, to offer the script's own 1x and @2x files
+  // Screenshots are served from public/ rather than by Astro, to offer the script's own 1x and @2x files.
+  // Those in other themes are in a folder per theme, which ThemeProvider.astro switches to
   async function screenshot(properties) {
     const name = properties.src.split('/images/plugdata/')[1].replace('.webp', '');
     const url = `${base}/images/plugdata/${name}`;
-    const { width, height } = await sharp(new URL(`../content/docs/images/plugdata/${name}.webp`, import.meta.url).pathname).metadata();
+    const folder = new URL('../content/docs/images/plugdata/', import.meta.url).pathname;
+    const { width, height } = await sharp(`${folder}${name}.webp`).metadata();
+    const themes = readdirSync(folder).filter((theme) => existsSync(`${folder}${theme}/${name}.webp`));
     Object.assign(properties, { src: `${url}.webp`, srcSet: `${url}@2x.webp 2x`, width, height, loading: 'lazy', decoding: 'async' });
+    if (themes.length) properties.dataThemes = themes.join(' ');
   }
 
   function transform(node, linked, images) {

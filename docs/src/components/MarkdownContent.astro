@@ -4,8 +4,9 @@ import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 
 <Default><slot /></Default>
 
-<!-- Inline, so the keys are swapped before the page is first painted -->
+<!-- Inline, so the screenshots and keys are swapped before the page is first painted -->
 <script is:inline>
+  showTheme();
   {
     // iPads can report a Mac platform. They use Command but have different tab shortcuts.
     const mac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2;
